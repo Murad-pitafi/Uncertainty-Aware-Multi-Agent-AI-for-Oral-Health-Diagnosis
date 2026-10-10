@@ -1,0 +1,45 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Oral cavity photographs}
+The oral cancer agent uses the annotated oral cavity image dataset of Piyarathne et al.\
+\citep{piyarathne2024dataset,piyarathne2024zenodo}, released under a CC BY-NC-ND licence and obtained
+through the authors' access procedure. It contains 3{,}000 photographs from 714 patients, with a
+diagnosis per image and a per-patient table of age, sex, smoking, betel-quid chewing and alcohol use.
+We mapped the diagnoses to four classes (\cref{tab:oc-data}).
+
+\begin{table}[ht]
+\centering
+\caption{Oral cavity dataset after mapping to the four study classes.}
+\label{tab:oc-data}
+\begin{tabular}{lrr}
+\toprule
+Class & Images & Share \\
+\midrule
+Healthy & 729 & 24.3\% \\
+Benign lesion & 748 & 24.9\% \\
+OPMD & 1{,}394 & 46.5\% \\
+Oral cancer (OCA) & 129 & 4.3\% \\
+\midrule
+Total & 3{,}000 & 714 patients \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Patients contribute between 1 and 18 photographs (median 4). Each image was linked to its patient by
+matching the image identifier (e.g.\ \texttt{R-01-01}) to the patient key of the per-patient table
+(\texttt{R-01}); the resulting image counts agreed with the table's own count for all 714 patients.
+Where an oral-cavity bounding box was available, photographs were cropped to it with an 8\% margin,
+padded to a square and resized to $512\times512$ pixels.
+
+Two columns of the image table, the free-text clinical diagnosis and the lesion annotation count,
+describe the lesion itself and would leak the label; they were never used as model inputs. The
+per-patient image count was excluded for the same reason. The five risk factors were encoded as age/100,
+sex (male = 1) and three binary exposures; missing values were imputed without using labels.
+
+\subsection{Intraoral photographs for caries}
+The caries agent uses the public intraoral photograph dataset of Faizan Ahmed et al.\ \citep{faizan2025caries,faizan2025cariesZenodo}, 6{,}313 photographs of people aged 10--24 from Mithi, Sindh, Pakistan, with boxes for two classes: caries in permanent teeth (\texttt{D}) and in primary teeth
+(\texttt{d}). We used the authors' benchmark split. Its COCO annotation files list only the images
+that contain caries: 1{,}781 of 5{,}011 training, 214 of 627 validation and 232 of 628 test images.
+The remaining images are caries-free. The results reported here use the annotated images
+(\cref{sec:results-caries}).

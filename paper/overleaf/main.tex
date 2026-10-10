@@ -1,0 +1,114 @@
+% =====================================================================
+%  From Diagnosis to Deployment
+%  An Agentic Multi-Agent AI Framework with Self-Awareness for Adaptive
+%  Oral Health Diagnostics in Low-Resource Healthcare Settings
+%
+%  DRAFT v2 — results from the Kaggle runs of 9 Oct 2026
+%  Placeholders in \todo{}, \needref{}, \decision{}, \pending{}, \flag{}
+%  must be resolved before external circulation.
+%
+%  Team: TJSK (PI), FS, MP
+%  Funding: DSR, King Abdulaziz University — Grant No. IPP: 863-611-2026
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Core packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{lineno}
+\usepackage{authblk}
+\usepackage{setspace}
+% \usepackage{todonotes} % off: it already defines \todo, which clashes with the custom \todo below
+\usepackage{comment}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+
+% ---------- Hyperref setup ----------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=green!50!black,
+    urlcolor=blue!70!black,
+    pdftitle={From Diagnosis to Deployment: An Agentic Multi-Agent AI Framework with Self-Awareness for Adaptive Oral Health Diagnostics},
+    pdfauthor={Khanzada, Shahid, Pitafi}
+}
+
+% ---------- Custom draft-management commands ----------
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\needref}[1]{\textcolor{orange}{\textbf{[REF: #1]}}}
+\newcommand{\decision}[1]{\textcolor{blue}{\textbf{[DECISION: #1]}}}
+\newcommand{\pending}[1]{\textcolor{purple}{\textbf{[PENDING: #1]}}}
+\newcommand{\flag}[1]{\textcolor{red!80!black}{\textbf{[#1]}}}
+\newcommand{\resolved}[1]{\textcolor{green!50!black}{\textbf{[RESOLVED: #1]}}}
+
+% ---------- Line numbering for review ----------
+% Comment out \linenumbers before final submission.
+\linenumbers
+
+% ---------- Spacing ----------
+\onehalfspacing
+
+% ---------- SI unit helpers ----------
+\sisetup{detect-all, per-mode=symbol}
+
+% ---------- Figure path ----------
+\graphicspath{{figures/}}
+
+% =====================================================================
+%  TITLE BLOCK
+% =====================================================================
+\title{\textbf{From Diagnosis to Deployment: An Agentic Multi-Agent AI
+Framework with Self-Awareness for Adaptive Oral Health Diagnostics in
+Low-Resource Healthcare Settings}}
+
+\author[1]{Prof.\ Dr.\ Tariq Jamil Saifullah Khanzada}
+\author[2]{Dr.\ Muhammad Farrukh Shahid}
+\author[2]{Murad Pitafi}
+
+\affil[1]{\small \todo{Department / Faculty}, King Abdulaziz University,
+Jeddah, Saudi Arabia}
+\affil[2]{\small \todo{Department}, National University of Computer and
+Emerging Sciences (FAST-NUCES), Karachi, Pakistan \flag{confirm both affiliations}}
+
+\date{\today \\ \small \textbf{Draft v2 — not for external circulation}}
+
+% =====================================================================
+\begin{document}
+\maketitle
+
+\vspace{1em}
+
+% ---------- Sections ----------
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_data}
+\input{sections/04_methods}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
+\input{sections/08_declarations}
+
+% ---------- Bibliography ----------
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+
+\end{document}

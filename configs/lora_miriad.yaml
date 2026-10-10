@@ -1,0 +1,14 @@
+# Matches proposal Section 11.2
+base_model: Qwen/Qwen2.5-7B-Instruct   # alternative: meta-llama/Meta-Llama-3-8B-Instruct
+load_in_4bit: true                      # set false on 24GB GPU for a cleaner fine-tune
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj]
+epochs: 3
+batch_size: 2
+grad_accum: 8
+lr: 2.0e-4
+target_bleu_rouge: 0.75
+data: data/miriad_dental.jsonl
+checkpoint_out: checkpoints/lora_dental_llm

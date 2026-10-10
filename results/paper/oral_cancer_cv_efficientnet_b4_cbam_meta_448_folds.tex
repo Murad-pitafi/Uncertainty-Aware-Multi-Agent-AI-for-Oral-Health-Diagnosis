@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{EfficientNet-B4 + CBAM + metadata (448 px): 5-fold patient-level cross-validation (test fold of each split)}
+\label{tab:oral_cancer_cv_efficientnet_b4_cbam_meta_448_folds}
+\begin{tabular}{lccccccccc}
+\toprule
+Fold & n & Acc & Prec & Rec & Macro-F1 & AUC & Sens. & Spec. & ECE \\
+\midrule
+Fold 1 & 611 & 0.674 & 0.705 & 0.567 & 0.586 & 0.857 & 0.779 & 0.767 & 0.052 \\
+Fold 2 & 575 & 0.671 & 0.741 & 0.594 & 0.628 & 0.873 & 0.886 & 0.664 & 0.080 \\
+Fold 3 & 619 & 0.714 & 0.675 & 0.629 & 0.647 & 0.863 & 0.884 & 0.700 & 0.061 \\
+Fold 4 & 556 & 0.626 & 0.531 & 0.574 & 0.526 & 0.849 & 0.676 & 0.862 & 0.054 \\
+Fold 5 & 639 & 0.685 & 0.667 & 0.667 & 0.657 & 0.873 & 0.811 & 0.721 & 0.061 \\
+Mean $\pm$ SD &  & 0.674 $\pm$ 0.032 & 0.664 $\pm$ 0.080 & 0.606 $\pm$ 0.042 & 0.609 $\pm$ 0.054 & 0.863 $\pm$ 0.011 & 0.807 $\pm$ 0.087 & 0.743 $\pm$ 0.077 & 0.061 $\pm$ 0.011 \\
+95\% CI &  & [0.635, 0.714] & [0.565, 0.763] & [0.554, 0.658] & [0.542, 0.675] & [0.850, 0.876] & [0.700, 0.915] & [0.648, 0.838] & [0.048, 0.075] \\
+\bottomrule
+\end{tabular}
+\end{table}

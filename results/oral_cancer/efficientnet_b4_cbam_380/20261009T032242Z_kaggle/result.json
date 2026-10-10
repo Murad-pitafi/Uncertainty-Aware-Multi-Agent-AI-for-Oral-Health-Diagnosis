@@ -1,0 +1,118 @@
+{
+  "agent": "oral_cancer",
+  "model": "efficientnet_b4_cbam_380",
+  "eval_split": "test_fold2",
+  "timestamp_utc": "20261009T032242Z",
+  "metrics": {
+    "accuracy": 0.6655896607431341,
+    "precision": 0.6464527154976518,
+    "recall": 0.5824169010788729,
+    "f1": 0.6072868798436553,
+    "f1_weighted": 0.6569598226476389,
+    "auc": 0.8353756882480201,
+    "screen_sensitivity": 0.8297872340425532,
+    "screen_specificity": 0.6172413793103448,
+    "ece_before": 0.11035822329498068,
+    "ece_after": 0.04649831193329251,
+    "temperature": 1.5065075159072876,
+    "n_images": 619.0,
+    "n_patients": 143.0
+  },
+  "machine": {
+    "host": "73fb965273eb",
+    "os": "Linux-6.18.48+-x86_64-with-glibc2.39",
+    "python": "3.13.15",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6
+  },
+  "git_commit": null,
+  "args": {
+    "raw_dir": "data/oral_cancer_raw",
+    "cache_dir": "data/oral_cancer_cache",
+    "out_dir": "checkpoints/oral_cancer_cv/E0/fold2",
+    "image_col": null,
+    "patient_col": null,
+    "label_col": null,
+    "no_crop": false,
+    "cache_size": 512,
+    "test_frac": 0.15,
+    "val_frac": 0.15,
+    "seed": 42,
+    "cv_folds": 5,
+    "fold": 2,
+    "allow_image_split": false,
+    "num_workers": 2,
+    "meta": false,
+    "checkpoint": null,
+    "batch_size": 32,
+    "no_tta": false,
+    "gallery": 6
+  },
+  "extra": {
+    "per_class": {
+      "Healthy": {
+        "precision": 0.7073170731707317,
+        "recall": 0.5878378378378378,
+        "f1-score": 0.6420664206642066,
+        "support": 148.0
+      },
+      "Benign": {
+        "precision": 0.5714285714285714,
+        "recall": 0.4507042253521127,
+        "f1-score": 0.5039370078740157,
+        "support": 142.0
+      },
+      "OPMD": {
+        "precision": 0.6820652173913043,
+        "recall": 0.814935064935065,
+        "f1-score": 0.742603550295858,
+        "support": 308.0
+      },
+      "OCA": {
+        "precision": 0.625,
+        "recall": 0.47619047619047616,
+        "f1-score": 0.5405405405405406,
+        "support": 21.0
+      }
+    },
+    "meta_cols": null,
+    "backbone": "efficientnet_b4",
+    "img_size": 380,
+    "confusion_matrix": [
+      [
+        87,
+        11,
+        50,
+        0
+      ],
+      [
+        17,
+        64,
+        59,
+        2
+      ],
+      [
+        18,
+        35,
+        251,
+        4
+      ],
+      [
+        1,
+        2,
+        8,
+        10
+      ]
+    ],
+    "classes": [
+      "Healthy",
+      "Benign",
+      "OPMD",
+      "OCA"
+    ]
+  },
+  "notes": "patient-level 5-fold CV, fold 2; macro averages"
+}

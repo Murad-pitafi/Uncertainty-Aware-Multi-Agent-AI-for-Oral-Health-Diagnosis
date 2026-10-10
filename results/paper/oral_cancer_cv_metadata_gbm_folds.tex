@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Metadata only (gradient boosting): 5-fold patient-level cross-validation (test fold of each split)}
+\label{tab:oral_cancer_cv_metadata_gbm_folds}
+\begin{tabular}{lccccccccc}
+\toprule
+Fold & n & Acc & Prec & Rec & Macro-F1 & AUC & Sens. & Spec. & ECE \\
+\midrule
+Fold 1 & 611 & 0.478 & 0.429 & 0.444 & 0.423 & 0.717 & 0.628 & 0.866 & nan \\
+Fold 2 & 575 & 0.421 & 0.402 & 0.389 & 0.374 & 0.692 & 0.661 & 0.764 & nan \\
+Fold 3 & 619 & 0.486 & 0.371 & 0.353 & 0.359 & 0.696 & 0.787 & 0.710 & nan \\
+Fold 4 & 556 & 0.308 & 0.342 & 0.313 & 0.274 & 0.691 & 0.615 & 0.773 & nan \\
+Fold 5 & 639 & 0.421 & 0.408 & 0.449 & 0.371 & 0.706 & 0.608 & 0.764 & nan \\
+Mean $\pm$ SD &  & 0.423 $\pm$ 0.071 & 0.390 $\pm$ 0.034 & 0.390 $\pm$ 0.058 & 0.360 $\pm$ 0.054 & 0.700 $\pm$ 0.011 & 0.660 $\pm$ 0.074 & 0.776 $\pm$ 0.057 & nan $\pm$ nan \\
+95\% CI &  & [0.334, 0.511] & [0.348, 0.432] & [0.317, 0.462] & [0.293, 0.427] & [0.686, 0.714] & [0.568, 0.752] & [0.705, 0.846] & [nan, nan] \\
+\bottomrule
+\end{tabular}
+\end{table}

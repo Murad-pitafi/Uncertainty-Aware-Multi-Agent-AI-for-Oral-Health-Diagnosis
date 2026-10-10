@@ -1,0 +1,124 @@
+{
+  "agent": "oral_cancer",
+  "model": "efficientnet_b4_cbam_meta_448",
+  "eval_split": "test_fold0",
+  "timestamp_utc": "20261009T060940Z",
+  "metrics": {
+    "accuracy": 0.67430441898527,
+    "precision": 0.70485551058515,
+    "recall": 0.5665921368547419,
+    "f1": 0.5855157865345293,
+    "f1_weighted": 0.6647146983975019,
+    "auc": 0.8566135511069362,
+    "screen_sensitivity": 0.7793696275071633,
+    "screen_specificity": 0.767175572519084,
+    "ece_before": 0.117680632443748,
+    "ece_after": 0.05197550397847951,
+    "temperature": 1.318729043006897,
+    "n_images": 611.0,
+    "n_patients": 145.0
+  },
+  "machine": {
+    "host": "73fb965273eb",
+    "os": "Linux-6.18.48+-x86_64-with-glibc2.39",
+    "python": "3.13.15",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6
+  },
+  "git_commit": null,
+  "args": {
+    "raw_dir": "data/oral_cancer_raw",
+    "cache_dir": "data/oral_cancer_cache",
+    "out_dir": "checkpoints/oral_cancer_cv/E2/fold0",
+    "image_col": null,
+    "patient_col": null,
+    "label_col": null,
+    "no_crop": false,
+    "cache_size": 512,
+    "test_frac": 0.15,
+    "val_frac": 0.15,
+    "seed": 42,
+    "cv_folds": 5,
+    "fold": 0,
+    "allow_image_split": false,
+    "num_workers": 2,
+    "meta": true,
+    "checkpoint": null,
+    "batch_size": 32,
+    "no_tta": false,
+    "gallery": 6
+  },
+  "extra": {
+    "per_class": {
+      "Healthy": {
+        "precision": 0.5793103448275863,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6199261992619927,
+        "support": 126.0
+      },
+      "Benign": {
+        "precision": 0.5639097744360902,
+        "recall": 0.5514705882352942,
+        "f1-score": 0.5576208178438662,
+        "support": 136.0
+      },
+      "OPMD": {
+        "precision": 0.753125,
+        "recall": 0.8033333333333333,
+        "f1-score": 0.7774193548387097,
+        "support": 300.0
+      },
+      "OCA": {
+        "precision": 0.9230769230769231,
+        "recall": 0.24489795918367346,
+        "f1-score": 0.3870967741935484,
+        "support": 49.0
+      }
+    },
+    "meta_cols": [
+      "age",
+      "male",
+      "smoking",
+      "betel_quid",
+      "alcohol"
+    ],
+    "backbone": "efficientnet_b4",
+    "img_size": 448,
+    "confusion_matrix": [
+      [
+        84,
+        19,
+        23,
+        0
+      ],
+      [
+        23,
+        75,
+        38,
+        0
+      ],
+      [
+        36,
+        22,
+        241,
+        1
+      ],
+      [
+        2,
+        17,
+        18,
+        12
+      ]
+    ],
+    "classes": [
+      "Healthy",
+      "Benign",
+      "OPMD",
+      "OCA"
+    ]
+  },
+  "notes": "patient-level 5-fold CV, fold 0; macro averages"
+}

@@ -1,0 +1,24 @@
+{
+  "E0, image only": {
+    "gamma": 0.7,
+    "coverage": 0.453,
+    "accuracy_kept": 0.8204562178072112,
+    "accuracy_deferred": 0.5173674588665448,
+    "accuracy_all": 0.6546666666666666,
+    "macro_f1_kept": 0.7272623704858101,
+    "oca_deferred": 90,
+    "oca_total": 129,
+    "oca_kept_called_healthy": 0
+  },
+  "Ensemble E1\u2013E3": {
+    "gamma": 0.7,
+    "coverage": 0.43233333333333335,
+    "accuracy_kept": 0.8681572860447185,
+    "accuracy_deferred": 0.551967116852613,
+    "accuracy_all": 0.6886666666666666,
+    "macro_f1_kept": 0.8042511876476929,
+    "oca_deferred": 89,
+    "oca_total": 129,
+    "oca_kept_called_healthy": 0
+  }
+}

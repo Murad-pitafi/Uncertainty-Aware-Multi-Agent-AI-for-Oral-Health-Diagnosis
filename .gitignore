@@ -1,0 +1,88 @@
+# Data: never commit. The oral cancer dataset is CC BY-NC-ND and must not be redistributed.
+data/*
+!data/*.py
+*.zip
+*.jsonl
+
+# Model weights and run outputs
+checkpoints/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+splits.csv
+prepared.csv
+
+# Secrets
+.env
+*.token
+kaggle.json
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Private outputs derived from the restricted oral cancer data
+**/gallery/
+**/eval/test_predictions.csv
+logs/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+paper/overleaf/*.log
+paper/overleaf/main.pdf
+
+
+# Data: never commit. The oral cancer dataset is CC BY-NC-ND and must not be redistributed.
+data/*
+!data/*.py
+*.zip
+*.jsonl
+
+# Model weights and run outputs
+checkpoints/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+splits.csv
+prepared.csv
+
+# Secrets
+.env
+*.token
+kaggle.json
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Private outputs derived from the restricted oral cancer data
+**/gallery/
+**/eval/test_predictions.csv
+logs/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+paper/overleaf/*.log
+paper/overleaf/main.pdf

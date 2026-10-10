@@ -1,0 +1,19 @@
+{
+  "title": "From Diagnosis to Deployment: An Agentic Multi-Agent AI Framework with Self-Awareness for Adaptive Oral Health Diagnostics in Low-Resource Healthcare Settings",
+  "upload_type": "software",
+  "description": "<p>Source code for an agentic multi-agent framework for oral health diagnostics: a dental caries agent (U-Net and YOLOv8), an oral cancer agent (EfficientNet-B4 with CBAM attention, patient-level evaluation), confidence calibration for a self-awareness module, a LoRA-fine-tuned conversational model, and a vision-language reasoning agent (Qwen2.5-VL-7B).</p><p>No data or model weights are included. The caries dataset is openly available (Zenodo 10.5281/zenodo.14827784). The oral cancer dataset is under restricted access (Zenodo 10.5281/zenodo.10664056) and must be requested from its authors.</p><p>Funded by the Deanship of Scientific Research (DSR), King Abdulaziz University, Jeddah, under Grant No. IPP: 863-611-2026.</p>",
+  "creators": [
+    {"name": "Khanzada, Tariq Jamil Saifullah", "affiliation": "King Abdulaziz University", "orcid": "0000-0003-1617-4403"},
+    {"name": "Shahid, Farrukh"},
+    {"name": "Pitafi, Muhammad Murad"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["oral health", "multi-agent AI", "dental caries", "oral cancer", "self-aware AI", "vision-language models", "low-resource healthcare"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.14827784", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.10664056", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1038/s41597-025-05647-9", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1016/j.oraloncology.2024.106946", "relation": "references", "scheme": "doi"}
+  ]
+}

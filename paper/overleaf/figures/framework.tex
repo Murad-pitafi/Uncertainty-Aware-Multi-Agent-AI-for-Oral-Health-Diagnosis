@@ -1,0 +1,97 @@
+% Methodology diagram. Compiled to framework.pdf (pdflatex framework.tex); main.tex includes the PDF.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\definecolor{ink}{HTML}{1F1F1D}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{line}{HTML}{8A8984}
+\definecolor{oc}{HTML}{2A78D6}
+\definecolor{ocbg}{HTML}{EAF2FC}
+\definecolor{car}{HTML}{EB6834}
+\definecolor{carbg}{HTML}{FDEEE7}
+\definecolor{sa}{HTML}{1BAF7A}
+\definecolor{sabg}{HTML}{E6F6F0}
+\definecolor{ev}{HTML}{F4F3F0}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize, text=ink, node distance=4mm and 7mm,
+  box/.style={draw=#1, line width=0.8pt, rounded corners=3pt, fill=white, align=center,
+              text width=3.4cm, inner sep=4pt, minimum height=1.5cm},
+  box/.default=line,
+  head/.style={font=\sffamily\bfseries\small, text=ink},
+  lane/.style={draw=none, rounded corners=6pt, fill=#1, inner sep=6pt},
+  arr/.style={-{Stealth[length=2.4mm]}, line width=0.9pt, draw=ink2},
+  tbd/.style={draw=line, dashed, line width=0.8pt, rounded corners=3pt, fill=white, align=center,
+               text width=3.4cm, inner sep=4pt, minimum height=1.5cm, text=ink2},
+  out/.style={draw=#1, line width=1pt, rounded corners=8pt, fill=white, align=center, text width=2.4cm,
+              inner sep=4pt, minimum height=0.85cm, font=\sffamily\footnotesize\bfseries}
+]
+
+% ---------------- column headings
+\node[head] (h1) at (0,0) {1. Data};
+\node[head] (h2) at (4.5,0) {2. Preparation};
+\node[head] (h3) at (9.0,0) {3. Diagnostic agents};
+\node[head] (h4) at (13.5,0) {4. Self-awareness};
+\node[head] (h5) at (18.9,0) {5. Decision};
+
+% ---------------- oral cancer lane
+\node[box=oc, below=6mm of h1] (d1) {\textbf{Oral cavity photographs}\\3{,}000 images, 714 patients\\Healthy / Benign / OPMD / OCA};
+\node[box=oc, below=of d1] (d2) {\textbf{Patient risk factors}\\age, sex, smoking,\\betel quid, alcohol};
+\node[box=oc, below=6mm of h2] (p1) {\textbf{Patient linking}\\image $\rightarrow$ patient ID,\\checked vs.\ image counts};
+\node[box=oc, below=of p1] (p2) {\textbf{Cavity crop, 512 px}\\leaky columns excluded\\(diagnosis text, lesion count)};
+\node[box=oc, below=6mm of h3, minimum height=2.5cm] (a1) {\textbf{Oral cancer agent}\\[2pt]
+  EfficientNet-B4 / ConvNeXt-T\\+ CBAM attention\\[2pt] risk-factor MLP, late fusion\\[2pt]
+  ensemble of 3 models\\[1pt]{\color{ink2}\scriptsize $p(\text{Healthy, Benign, OPMD, OCA})$}};
+
+% ---------------- caries lane
+\node[box=car, below=13mm of d2] (d3) {\textbf{Intraoral photographs}\\6{,}313 images, Mithi, Sindh\\caries boxes: D / d};
+\node[box=car, below=13mm of p2] (p3) {\textbf{Benchmark split}\\train / valid / test\\EXIF-corrected YOLO labels};
+\node[box=car] (a2) at (a1 |- p3) {\textbf{Caries agent}\\YOLOv8s, 640 px\\{\color{ink2}\scriptsize boxes + confidence}};
+
+% ---------------- self-awareness
+\node[box=sa, below=6mm of h4] (s1) {\textbf{Temperature scaling}\\$T^{*}$ fitted on validation\\patients of each fold};
+\node[box=sa, below=of s1] (s2) {\textbf{Confidence gate}\\$c=\max_k p_k \ge \gamma$\\$\gamma = 0.7$ (pre-set)};
+\node[tbd, below=of s2] (s3) {\textbf{Drift monitor}\\MMD on features\\{\scriptsize (designed, not yet evaluated)}};
+
+% ---------------- decisions
+\node[out=sa] (o1) at (18.9,-1.45) {Report};
+\node[out=car] (o2) at (18.9,-3.35) {Defer to\\clinician};
+\node[tbd, text width=2.4cm] (o3) at (18.9,-5.5) {LLM / VLM\\explanation\\{\scriptsize (future work)}};
+
+% ---------------- arrows
+\draw[arr] (d1) -- (p1);
+\draw[arr] (d2) -- (p2);
+\draw[arr] (p1) -- (p1 -| a1.west);
+\draw[arr] (p2) -- (p2 -| a1.west);
+\draw[arr] (d3) -- (p3);
+\draw[arr] (p3) -- (a2);
+\draw[arr] (a1.east) -- ++(4mm,0) |- (s1.west);
+\draw[arr] (a2.east) -- ++(4mm,0) |- (s2.west);
+\draw[arr] (s1) -- (s2);
+\draw[arr, draw=line, dashed] (s3) -- (s2);
+\draw[arr] (s2.east) -- ++(6mm,0) |- node[pos=0.8, above, font=\sffamily\scriptsize, text=ink2] {$c \ge \gamma$} (o1.west);
+\draw[arr] (s2.east) -- ++(6mm,0) |- node[pos=0.8, below, font=\sffamily\scriptsize, text=ink2] {$c < \gamma$} (o2.west);
+\draw[arr, draw=line, dashed] (o1.south) -- (o3.north -| o1.south) ;
+
+% ---------------- lanes (background)
+\begin{scope}[on background layer]
+  \node[lane=ocbg, fit=(d1)(d2)(p1)(p2)(a1)] (L1) {};
+  \node[lane=carbg, fit=(d3)(p3)(a2)] (L2) {};
+  \node[lane=sabg, fit=(s1)(s2)(s3)] (L3) {};
+\end{scope}
+\node[anchor=south west, font=\sffamily\scriptsize\bfseries, text=oc] at (L1.north west) {Oral cancer pathway};
+\node[anchor=south west, font=\sffamily\scriptsize\bfseries, text=car] at (L2.north west) {Caries pathway};
+
+% ---------------- evaluation band
+\node[draw=line, rounded corners=4pt, fill=ev, align=left, text width=21.0cm, inner sep=6pt,
+      anchor=north west, font=\sffamily\footnotesize] (ev) at ($(L2.south west)+(0,-0.45)$)
+  {\textbf{Evaluation.}\enspace Oral cancer: stratified 5-fold cross-validation by patient (StratifiedGroupKFold),
+   no patient in both training and test; pooled out-of-fold predictions; patient-bootstrap 95\% CIs;
+   paired bootstrap and McNemar tests against the image-only baseline; metadata-only ablation;
+   screening AUCs; ECE before/after calibration; accuracy--coverage for the confidence gate.
+   Caries: mAP@0.5 and mAP@0.5:0.95 on the benchmark test split.};
+\end{tikzpicture}
+\end{document}

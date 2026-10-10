@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Ensemble of 3 image + metadata models: 5-fold patient-level cross-validation (test fold of each split)}
+\label{tab:oral_cancer_cv_ensemble_meta_folds}
+\begin{tabular}{lccccccccc}
+\toprule
+Fold & n & Acc & Prec & Rec & Macro-F1 & AUC & Sens. & Spec. & ECE \\
+\midrule
+Fold 1 & 611 & 0.676 & 0.687 & 0.566 & 0.580 & 0.879 & 0.771 & 0.771 & nan \\
+Fold 2 & 575 & 0.690 & 0.746 & 0.607 & 0.641 & 0.887 & 0.849 & 0.709 & nan \\
+Fold 3 & 619 & 0.711 & 0.706 & 0.650 & 0.671 & 0.880 & 0.839 & 0.721 & nan \\
+Fold 4 & 556 & 0.682 & 0.594 & 0.588 & 0.582 & 0.873 & 0.780 & 0.785 & nan \\
+Fold 5 & 639 & 0.684 & 0.678 & 0.680 & 0.669 & 0.886 & 0.808 & 0.724 & nan \\
+Mean $\pm$ SD &  & 0.689 $\pm$ 0.013 & 0.682 $\pm$ 0.056 & 0.618 $\pm$ 0.046 & 0.629 $\pm$ 0.045 & 0.881 $\pm$ 0.006 & 0.809 $\pm$ 0.035 & 0.742 $\pm$ 0.034 & nan $\pm$ nan \\
+95\% CI &  & [0.672, 0.705] & [0.613, 0.751] & [0.560, 0.676] & [0.573, 0.685] & [0.874, 0.888] & [0.766, 0.852] & [0.700, 0.784] & [nan, nan] \\
+\bottomrule
+\end{tabular}
+\end{table}

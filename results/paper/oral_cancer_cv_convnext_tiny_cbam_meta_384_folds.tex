@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{ConvNeXt-T + CBAM + metadata (384 px): 5-fold patient-level cross-validation (test fold of each split)}
+\label{tab:oral_cancer_cv_convnext_tiny_cbam_meta_384_folds}
+\begin{tabular}{lccccccccc}
+\toprule
+Fold & n & Acc & Prec & Rec & Macro-F1 & AUC & Sens. & Spec. & ECE \\
+\midrule
+Fold 1 & 611 & 0.666 & 0.697 & 0.567 & 0.579 & 0.876 & 0.742 & 0.786 & 0.061 \\
+Fold 2 & 575 & 0.678 & 0.697 & 0.608 & 0.635 & 0.864 & 0.816 & 0.724 & 0.077 \\
+Fold 3 & 619 & 0.708 & 0.679 & 0.655 & 0.664 & 0.887 & 0.812 & 0.776 & 0.056 \\
+Fold 4 & 556 & 0.707 & 0.589 & 0.536 & 0.555 & 0.873 & 0.861 & 0.692 & 0.047 \\
+Fold 5 & 639 & 0.687 & 0.732 & 0.640 & 0.669 & 0.887 & 0.773 & 0.744 & 0.045 \\
+Mean $\pm$ SD &  & 0.689 $\pm$ 0.018 & 0.679 $\pm$ 0.054 & 0.601 $\pm$ 0.050 & 0.620 $\pm$ 0.051 & 0.877 $\pm$ 0.010 & 0.801 $\pm$ 0.045 & 0.745 $\pm$ 0.038 & 0.057 $\pm$ 0.013 \\
+95\% CI &  & [0.667, 0.712] & [0.612, 0.745] & [0.540, 0.663] & [0.557, 0.684] & [0.865, 0.889] & [0.745, 0.857] & [0.697, 0.792] & [0.041, 0.073] \\
+\bottomrule
+\end{tabular}
+\end{table}
