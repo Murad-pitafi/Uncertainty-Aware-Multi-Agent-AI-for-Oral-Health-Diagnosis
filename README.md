@@ -1,155 +1,125 @@
-# From Diagnosis to Deployment
+# An agentic multi-agent AI framework with uncertainty awareness for oral health diagnostics in low-resource healthcare settings
 
-**An Agentic Multi-Agent AI Framework with Self-Awareness for Adaptive Oral Health Diagnostics in Low-Resource Healthcare Settings**
+Tariq Jamil Saifullah Khanzada<sup>1</sup>, Muhammad Farrukh Shahid<sup>2</sup>, Muhammad Murad<sup>2</sup>, Muhammad Ahmed<sup>2</sup>
 
-Prof. Dr. Tariq Jamil Saifullah Khanzada (PI), Dr. Muhammad Farrukh Shahid, Murad Pitafi
-Funded by the Deanship of Scientific Research (DSR), King Abdulaziz University, Jeddah — Grant No. IPP: 863-611-2026
+<sup>1</sup> Faculty of Computing and Information Technology, King Abdulaziz University, Jeddah, Saudi Arabia
+<sup>2</sup> Department of Artificial Intelligence and Data Science, FAST-NUCES, Karachi, Pakistan
 
----
+Funded by the Deanship of Scientific Research, King Abdulaziz University, grant IPP: 863-611-2026.
 
-This repository holds the code, evaluation scripts, results and paper source for a multi-agent system that
-reads ordinary oral photographs. Each diagnostic agent is validated on its own, and a self-awareness layer
-decides from calibrated confidence whether a finding is reported or handed to a clinician.
+This repository contains the code, governance policies and saved results behind the article. It lets
+anyone check every number in the article and its Supplementary Material, and rerun the experiments on
+their own copy of the data.
 
-![Methodology](docs/methodology_diagram.png)
+## What the framework does
 
-## Headline results
+- **Oral cancer agent.** DINOv2 ViT-B/14 adapted with LoRA (about 1% of the weights trained), fused with
+  five routinely recorded risk factors. Classifies photographs as healthy, benign lesion, oral potentially
+  malignant disorder (OPMD) or oral cancer.
+- **Uncertainty awareness.** Temperature-scaled confidence, a referral rule fixed in the study protocol
+  (confidence 0.7), conformal prediction sets and a drift test.
+- **Governance.** Data and training audits, a release gate with pre-specified criteria, run-time
+  authorisation of every action and monitoring, all written to one Ed25519-signed, hash-chained ledger
+  mapped to the NIST AI Risk Management Framework.
+- **Explanation agent.** MedGemma-4B or Qwen2.5-VL-3B, grounded in the oral cancer agent's output.
+- **Caries agent.** YOLO11s at 1024 px.
 
-**Oral cancer agent**: patient-level 5-fold cross-validation, 3,000 photographs, 714 patients, no patient in
-both training and test. Pooled out-of-fold estimates with patient-bootstrap 95% CIs. Model: pre-specified
-ensemble of three image + risk-factor networks (EfficientNet-B4 / ConvNeXt-T with CBAM).
+## Main results
 
-| Task | Result |
+Patient-level five-fold cross-validation, 3,000 photographs from 714 patients, pooled out-of-fold
+predictions with 95% patient-bootstrap intervals.
+
+| Result | Value |
 |---|---|
-| Any lesion vs healthy | sensitivity 0.920, AUC 0.880 [0.856, 0.903] |
-| Oral cancer vs rest | AUC 0.927 [0.899, 0.952] |
-| Suspicious (OPMD + OCA) vs not | AUC 0.865 [0.842, 0.887], accuracy 0.782 |
-| Four classes (Healthy / Benign / OPMD / OCA) | macro AUC 0.874, accuracy 0.689, weighted F1 0.681, macro-F1 0.627 |
-| Gain over image-only baseline | +0.043 macro-F1, +0.040 AUC (paired bootstrap p = 0.001; McNemar p < 0.001) |
-| Risk factors alone (ablation) | macro-F1 0.377, AUC 0.701 |
-| Calibration | ECE 0.034 (pooled, after temperature scaling) |
-| Self-awareness gate, confidence ≥ 0.7 (pre-set) | 43% reported automatically at accuracy 0.868, macro-F1 0.804; rest deferred |
+| Four-class accuracy, C1 (DINOv2-B with LoRA) | 0.727 [0.701, 0.750] |
+| Macro AUC | 0.885 [0.866, 0.902] |
+| Accuracy with patient context | 0.746 [0.717, 0.772] |
+| Referral at confidence 0.7 | 59% of photographs decided at 0.861 accuracy |
+| Any-lesion sensitivity | 0.927 |
+| Expected calibration error | 0.017 |
+| Suspicious lesions closed without review (governance replay) | 283 reduced to 61 |
+| Caries detection, mAP@0.5 | 0.849 |
 
-**Caries agent**: YOLOv8s, authors' settings, annotated images of the benchmark test split: mAP@0.5 0.823,
-mAP@0.5:0.95 0.653 (permanent teeth 0.915, primary teeth 0.730). Full-split evaluation including caries-free
-images: `notebooks/kaggle_caries_full.ipynb`.
+## Repository layout
 
-All tables and figures are in [`results/paper/`](results/paper/). The paper draft is
-[`docs/paper_draft.pdf`](docs/paper_draft.pdf), with LaTeX source in [`paper/overleaf/`](paper/overleaf/).
+| Path | Content |
+|---|---|
+| `src/oral_cancer_agent/` | Data preparation, models, training and evaluation |
+| `src/governance/` | Governance engine and versioned policies (`policies/*.yaml`) |
+| `tools/` | Experiment runner, analysis scripts and figure scripts |
+| `notebooks/` | Kaggle notebooks used to run the experiments |
+| `notebooks/kaggle_runs/` | Executed Kaggle sessions 3 to 6, with their logs |
+| `data/` | Scripts that download the two datasets |
+| `results/oral_cancer/` | Out-of-fold predictions and per-fold results of every configuration |
+| `results/paper/` | Analysis outputs, governance records and the patient fold assignment |
+| `results/vlm*/`, `results/caries/` | Explanation agent and caries results (aggregates only) |
 
-## Repository structure
+`src/llm_finetune/` and `src/vllm_agent/` are earlier components (a LoRA-tuned conversational model and a
+Qwen2.5-VL-7B reasoning agent) that are kept for reference but are not part of the article.
 
-```
-oral-health-agentic-ai/
-├── README.md                 this file
-├── RUNBOOK.md                how to run everything on Kaggle, step by step
-├── LICENSE                   MIT (code only; data and weights are not included)
-├── CITATION.cff, .zenodo.json   citation metadata for the GitHub → Zenodo DOI release
-├── requirements.txt
-│
-├── src/
-│   ├── oral_cancer_agent/
-│   │   ├── data.py           patient linking, leak-safe metadata, cavity crop cache, patient-level splits
-│   │   ├── model.py          EfficientNet-B4 / ConvNeXt-T / EfficientNetV2-S + CBAM + risk-factor fusion
-│   │   ├── train.py          sqrt-balanced sampling, MixUp/CutMix, EMA, discriminative LR, resumable
-│   │   ├── evaluate.py       temperature scaling, metrics, ECE, out-of-fold predictions, galleries
-│   │   ├── visualize.py      prediction galleries with Grad-CAM
-│   │   └── inspect_dataset.py
-│   ├── caries_agent/
-│   │   ├── coco_utils.py     benchmark split loader; caries-free images as negatives (labelme-checked)
-│   │   ├── train_yolov8.py   presets: paper (YOLOv8s 640) and improved (YOLO11s 1024); --eval-only
-│   │   ├── train_unet.py, dataset.py, model.py, evaluate.py   U-Net segmentation baseline
-│   ├── common/
-│   │   ├── calibration.py    temperature scaling, ECE, reliability plots
-│   │   └── results.py        one result.json per run, with GPU, versions, git commit and arguments
-│   ├── llm_finetune/         LoRA fine-tuning on the MIRIAD dental subset
-│   └── vllm_agent/           Qwen2.5-VL-7B reasoning agent
-│
-├── tools/
-│   ├── overnight.py          unattended Kaggle driver with fallbacks (cache, GPUs, timeouts, budget)
-│   ├── cv_summary.py         per-fold, pooled, per-class tables; model comparison; paired tests; ensemble
-│   ├── screening_summary.py  binary screening tasks with patient-bootstrap CIs
-│   ├── metadata_baseline.py  risk-factors-only ablation (CPU)
-│   ├── paper_figures.py      all evaluation figures for the paper
-│   ├── caries_diagnose.py    image counts per split, annotation checks
-│   ├── caries_gallery.py     ground truth vs detections gallery
-│   └── collect_results.py    merges results from every machine into paper tables
-│
-├── data/
-│   ├── download_caries_dataset.py        public, Zenodo 14827784
-│   └── download_oral_cancer_dataset.py   restricted, Zenodo 10664056 (token required)
-│
-├── notebooks/
-│   ├── kaggle_oral_cancer_cv.ipynb       5-fold CV of E0–E3 + metadata baseline (≈6.5 h, T4 x2)
-│   ├── kaggle_caries_full.ipynb          YOLOv8s + YOLO11s on the full split, TTA, galleries (≈5–7 h)
-│   └── archive/                          earlier notebooks, kept for provenance
-│
-├── configs/                  U-Net and LoRA configs
-├── scripts/windows/          laptop setup and run scripts (PowerShell)
-│
-├── results/
-│   ├── oral_cancer/<model>/<run>/   result.json, out-of-fold predictions (hashed IDs), per-fold figures
-│   └── paper/                       every table (.md and .tex) and figure used in the paper
-│
-├── paper/overleaf/           LaTeX source: main.tex, sections/, figures/, references.bib
-└── docs/
-    ├── methodology_diagram.png / .pdf
-    └── paper_draft.pdf
-```
+All patient and image identifiers in `results/` are one-way hashes. No images, image features or model
+weights are included.
 
-## Methodology in brief
+## Data
 
-1. **Data.** Oral cavity photographs (Piyarathne et al., *Oral Oncology* 2024) with per-patient age, sex,
-   smoking, betel quid and alcohol use; intraoral caries photographs (Faizan Ahmed et al., *Scientific Data*
-   2025) from Mithi, Sindh.
-2. **Preparation.** Every image is linked to its patient through the per-patient table, and the link is checked
-   against the recorded image counts. Columns that describe the lesion (diagnosis text, lesion count, image
-   count) are never used as inputs. Photographs are cropped to the oral cavity and cached at 512 px. Caries
-   boxes are converted to YOLO format using the EXIF-corrected image size.
-3. **Agents.**
-   - Oral cancer: CBAM attention on an ImageNet backbone, late fusion with a small risk-factor MLP, and an
-     ensemble of three configurations.
-   - Caries: YOLOv8s at the authors' settings; YOLO11s at 1024 px as the enhanced model.
-4. **Self-awareness.** Temperature scaling fitted on each fold's validation patients, then a confidence gate
-   (γ = 0.7, set in advance): report or defer. A drift monitor (MMD) is designed but not yet evaluated.
-5. **Evaluation.**
-   - Stratified group 5-fold CV by patient, with pooled out-of-fold predictions.
-   - Patient-bootstrap CIs, paired bootstrap and exact McNemar tests, and a metadata-only ablation.
-   - Screening AUCs, ECE, and accuracy against coverage.
+The two datasets are not redistributed here.
 
-The full mathematical formulation is in `paper/overleaf/sections/04_methods.tex`.
+- **Oral cavity images.** Piyarathne et al. (2024), Zenodo record 10664056, CC BY-NC-ND 4.0, available
+  from the authors on request. Set `ZENODO_ACCESS_TOKEN` and run `python data/download_oral_cancer_dataset.py`.
+- **Intraoral caries images.** Faizan et al. (2025), Zenodo record 14827784. Run
+  `python data/download_caries_dataset.py`.
 
-## Reproducing the results
+## Reproducing the article
 
-Everything runs on Kaggle's free GPUs; see [RUNBOOK.md](RUNBOOK.md). In short:
+Python 3.10 or later.
 
 ```bash
-# oral cancer: 5-fold CV of all experiments (needs ZENODO_ACCESS_TOKEN as a Kaggle secret)
-python tools/overnight.py --experiments E0,E1,E2,E3 --caries none
-
-# caries: both detectors on the full benchmark split
-python tools/overnight.py --skip-oral-cancer --caries paper,improved
-
-# tables and figures from the saved predictions (CPU, no data needed)
-python tools/cv_summary.py
-python tools/screening_summary.py
-python tools/paper_figures.py --out results/paper
+pip install -r requirements.txt
 ```
 
-## Data availability
+**From the saved results (no GPU, no images needed).**
 
-No images, patient data or model weights are in this repository.
+| Article item | Command |
+|---|---|
+| Supplementary tables and figures | `python tools/make_supplement.py` |
+| Table 3 numbers, bootstrap intervals | `python tools/paper_v13_numbers.py` |
+| Figures 5 to 9 | `FIG_OUT=figures python tools/paper_journal_figures.py` |
+| Prediction sets (Table 7) | `python tools/conformal.py` |
+| Patient context (Section 5.4) | `python tools/patient_context.py` |
+| Governance audits, monitoring, tampering | `python tools/lifecycle_eval.py` |
+| Run-time governance replay and scenarios | `python tools/governance_eval.py` |
 
-- **Caries:** openly available, [Zenodo 14827784](https://zenodo.org/records/14827784).
-- **Oral cancer:** CC BY-NC-ND, restricted access, [Zenodo 10664056](https://zenodo.org/records/10664056); request
-  it from the authors. Anything derived from it (caches, weights, prediction galleries) must stay private.
+**From scratch (GPU and dataset access needed).** The experiments ran on Kaggle with two NVIDIA T4 GPUs.
+`tools/overnight.py` runs any configuration of the article, for example
 
-`results/` contains only metrics, aggregate figures and out-of-fold predictions with hashed identifiers.
+```bash
+python tools/overnight.py --experiments C1,C9 --caries none --workers 2
+```
 
-## Citation
+and `notebooks/kaggle_new_experiments.ipynb` runs them session by session. Configurations C1 to C9 and
+D1 to D3 are defined in `tools/overnight.py`. A full five-fold run of C1 takes about 2.4 hours on two T4
+GPUs.
 
-See `CITATION.cff`. After the GitHub release is archived on Zenodo, cite the DOI it issues.
+## What changed in this version
 
-## Licence
+The first public version of this repository (October 2026) reported a pre-specified ensemble of three
+convolutional networks. The final version behind the article replaces it and adds the governance layer.
+The main changes are listed below, and the full history is in [`CHANGELOG.md`](CHANGELOG.md).
 
-Code: MIT. Datasets keep their own licences.
+| | October 2026 version | Final version |
+|---|---|---|
+| Oral cancer model | Ensemble of EfficientNet-B4 and ConvNeXt-T with CBAM | Single DINOv2-B with LoRA and risk factors |
+| Four-class accuracy | 0.689 | 0.727 [0.701, 0.750] |
+| Macro AUC | 0.874 | 0.885 [0.866, 0.902] |
+| Calibration error (ECE) | 0.034 | 0.017 |
+| Decided at confidence 0.7 | 43% at 0.868 accuracy | 59% at 0.861 accuracy |
+| Models compared | Three CNN variants | Ten configurations, two seed repeats, six classical classifiers |
+| Uncertainty | Confidence gate | Calibration, referral, conformal prediction sets, drift test |
+| Governance | Not included | Data and training audits, release gate, run-time authorisation, monitoring, signed ledger mapped to the NIST AI RMF |
+| Explanation agent | Qwen2.5-VL-7B | MedGemma-4B and Qwen2.5-VL-3B, grounded in the diagnostic agent |
+| Caries agent | YOLOv8s, mAP@0.5 0.823 (annotated images only) | YOLO11s at 1024 px, mAP@0.5 0.849 (full test split including caries-free photographs) |
+
+## Licence and citation
+
+Code is released under the MIT licence. Please cite the article if you use it. Citation details are in
+`CITATION.cff`.

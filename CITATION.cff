@@ -1,26 +1,29 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite it as below."
-title: "From Diagnosis to Deployment: An Agentic Multi-Agent AI Framework with Self-Awareness for Adaptive Oral Health Diagnostics in Low-Resource Healthcare Settings"
+message: "If you use this code, please cite the article."
+title: "An agentic multi-agent AI framework with uncertainty awareness for oral health diagnostics in low-resource healthcare settings"
 type: software
 version: 1.0.0
 license: MIT
 authors:
   - family-names: Khanzada
     given-names: Tariq Jamil Saifullah
-    affiliation: King Abdulaziz University, Jeddah, Saudi Arabia
+    affiliation: "Faculty of Computing and Information Technology, King Abdulaziz University, Jeddah, Saudi Arabia"
     orcid: "https://orcid.org/0000-0003-1617-4403"
   - family-names: Shahid
-    given-names: Farrukh
-  - family-names: Pitafi
-    given-names: Muhammad Murad
+    given-names: Muhammad Farrukh
+    affiliation: "Department of Artificial Intelligence and Data Science, FAST-NUCES, Karachi, Pakistan"
+  - family-names: Murad
+    given-names: Muhammad
+    affiliation: "Department of Artificial Intelligence and Data Science, FAST-NUCES, Karachi, Pakistan"
+  - family-names: Ahmed
+    given-names: Muhammad
+    affiliation: "Department of Artificial Intelligence and Data Science, FAST-NUCES, Karachi, Pakistan"
 keywords:
-  - oral health
-  - multi-agent AI
-  - dental caries
   - oral cancer
-  - self-aware AI
-  - vision-language models
+  - oral potentially malignant disorders
+  - foundation models
+  - low-rank adaptation
+  - selective prediction
+  - AI governance
+  - agentic AI
   - low-resource healthcare
-# Add after the Zenodo release:
-# doi: 10.5281/zenodo.XXXXXXX
-# repository-code: "https://github.com/<user>/<repo>"

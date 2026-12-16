@@ -86,3 +86,6 @@ logs/
 *.synctex.gz
 paper/overleaf/*.log
 paper/overleaf/main.pdf
+# Private analysis outputs
+results/features/
+*.npz

@@ -1,19 +1,60 @@
 {
-  "title": "From Diagnosis to Deployment: An Agentic Multi-Agent AI Framework with Self-Awareness for Adaptive Oral Health Diagnostics in Low-Resource Healthcare Settings",
+  "title": "An agentic multi-agent AI framework with uncertainty awareness for oral health diagnostics in low-resource healthcare settings",
   "upload_type": "software",
-  "description": "<p>Source code for an agentic multi-agent framework for oral health diagnostics: a dental caries agent (U-Net and YOLOv8), an oral cancer agent (EfficientNet-B4 with CBAM attention, patient-level evaluation), confidence calibration for a self-awareness module, a LoRA-fine-tuned conversational model, and a vision-language reasoning agent (Qwen2.5-VL-7B).</p><p>No data or model weights are included. The caries dataset is openly available (Zenodo 10.5281/zenodo.14827784). The oral cancer dataset is under restricted access (Zenodo 10.5281/zenodo.10664056) and must be requested from its authors.</p><p>Funded by the Deanship of Scientific Research (DSR), King Abdulaziz University, Jeddah, under Grant No. IPP: 863-611-2026.</p>",
+  "version": "1.0.0",
+  "description": "<p>Code, governance policies and results for an agentic multi-agent framework for oral health diagnosis from photographs: an oral cancer agent (DINOv2 with LoRA and risk-factor fusion, patient-level evaluation), an uncertainty module (calibration, referral, conformal prediction, drift test), a lifecycle governance layer mapped to the NIST AI RMF, an explanation agent (MedGemma-4B, Qwen2.5-VL-3B) and a caries agent (YOLO11s).</p><p>No images, image features or model weights are included. The caries dataset is openly available (Zenodo 10.5281/zenodo.14827784). The oral cancer dataset is under restricted access (Zenodo 10.5281/zenodo.10664056) and must be requested from its authors.</p><p>Funded by the Deanship of Scientific Research (DSR), King Abdulaziz University, Jeddah, under Grant No. IPP: 863-611-2026.</p>",
   "creators": [
-    {"name": "Khanzada, Tariq Jamil Saifullah", "affiliation": "King Abdulaziz University", "orcid": "0000-0003-1617-4403"},
-    {"name": "Shahid, Farrukh"},
-    {"name": "Pitafi, Muhammad Murad"}
+    {
+      "name": "Khanzada, Tariq Jamil Saifullah",
+      "affiliation": "Faculty of Computing and Information Technology, King Abdulaziz University",
+      "orcid": "0000-0003-1617-4403"
+    },
+    {
+      "name": "Shahid, Muhammad Farrukh",
+      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES"
+    },
+    {
+      "name": "Murad, Muhammad",
+      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES"
+    },
+    {
+      "name": "Ahmed, Muhammad",
+      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES"
+    }
   ],
   "license": "MIT",
   "access_right": "open",
-  "keywords": ["oral health", "multi-agent AI", "dental caries", "oral cancer", "self-aware AI", "vision-language models", "low-resource healthcare"],
+  "keywords": [
+    "oral cancer",
+    "oral potentially malignant disorders",
+    "foundation models",
+    "low-rank adaptation",
+    "uncertainty",
+    "selective prediction",
+    "AI governance",
+    "agentic AI",
+    "low-resource healthcare"
+  ],
   "related_identifiers": [
-    {"identifier": "10.5281/zenodo.14827784", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.5281/zenodo.10664056", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.1038/s41597-025-05647-9", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.1016/j.oraloncology.2024.106946", "relation": "references", "scheme": "doi"}
+    {
+      "identifier": "10.5281/zenodo.14827784",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.10664056",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1038/s41597-025-05647-9",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.oraloncology.2024.106946",
+      "relation": "references",
+      "scheme": "doi"
+    }
   ]
 }
