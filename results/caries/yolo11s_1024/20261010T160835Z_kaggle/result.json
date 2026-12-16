@@ -1,0 +1,55 @@
+{
+  "agent": "caries",
+  "model": "yolo11s_1024",
+  "eval_split": "test",
+  "timestamp_utc": "20261010T160835Z",
+  "metrics": {
+    "precision": 0.8023467214752709,
+    "recall": 0.7498468581745494,
+    "f1": 0.7752089375514732,
+    "map50": 0.8306909371975114,
+    "map50_95": 0.6674815173416629
+  },
+  "machine": {
+    "host": "18073a4ee154",
+    "os": "Linux-6.18.48+-x86_64-with-glibc2.39",
+    "python": "3.13.15",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6
+  },
+  "git_commit": null,
+  "args": {
+    "data_root": "data/caries_raw",
+    "preset": "improved",
+    "split_source": "benchmark",
+    "data_yaml": null,
+    "model": null,
+    "imgsz": null,
+    "epochs": null,
+    "batch": 16,
+    "workers": 4,
+    "device": "0,1",
+    "resume": false,
+    "eval_only": false
+  },
+  "extra": {
+    "per_class": {
+      "D": {
+        "precision": 0.8510249596587027,
+        "recall": 0.8262243285939969,
+        "map50": 0.9155690427026509,
+        "map50_95": 0.7279749467007264
+      },
+      "d": {
+        "precision": 0.7536684832918389,
+        "recall": 0.673469387755102,
+        "map50": 0.7458128316923719,
+        "map50_95": 0.6069880879825991
+      }
+    }
+  },
+  "notes": "preset=improved, split=benchmark"
+}

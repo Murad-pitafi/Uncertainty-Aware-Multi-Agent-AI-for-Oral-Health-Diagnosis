@@ -1,0 +1,296 @@
+{
+  "data_audit": {
+    "kind": "dataset_card",
+    "dataset": "Annotated oral cavity image dataset (Piyarathne et al., 2024)",
+    "policy_sha256": "96612fe51d58d5be1a146221cd78c0bced3803661111e304643c9de644ff4db0",
+    "n_images": 3000,
+    "n_patients": 714,
+    "class_counts": {
+      "Healthy": 729,
+      "Benign": 748,
+      "OPMD": 1394,
+      "OCA": 129
+    },
+    "split_table_sha256": "6fed777302662cdc907a955bd16875e4ca33c7c20e9fcdae13bb92954b0e45f2",
+    "checks": [
+      {
+        "id": "D1_provenance",
+        "status": "PASS",
+        "detail": "Annotated oral cavity image dataset (Piyarathne et al., 2024); Zenodo record 10664056; CC BY-NC-ND 4.0",
+        "value": null,
+        "nist": [
+          "GOVERN 1.1",
+          "MAP 4.1"
+        ]
+      },
+      {
+        "id": "D2_integrity",
+        "status": "WARN",
+        "detail": "0 files match recorded MD5",
+        "value": {},
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.7"
+        ]
+      },
+      {
+        "id": "D3_patient_split",
+        "status": "PASS",
+        "detail": "714 patients, each in exactly one test fold",
+        "value": 0,
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.1"
+        ]
+      },
+      {
+        "id": "D4_unique_images",
+        "status": "PASS",
+        "detail": "3000 images, each predicted once",
+        "value": 0,
+        "nist": [
+          "MAP 2.3"
+        ]
+      },
+      {
+        "id": "D5_class_balance",
+        "status": "WARN",
+        "detail": "max fold deviation 0.096; rare classes (<5%): ['OCA']",
+        "value": {
+          "overall": {
+            "Healthy": 0.243,
+            "Benign": 0.2493,
+            "OPMD": 0.4647,
+            "OCA": 0.043
+          },
+          "max_fold_deviation": 0.09597101449275364
+        },
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.11"
+        ]
+      },
+      {
+        "id": "D6_leakage_inputs",
+        "status": "PASS",
+        "detail": "model inputs ['age', 'male', 'smoking', 'betel_quid', 'alcohol'] exclude ['Clinical Diagnosis', 'Lesion Annotation Count', 'Image Count', 'Category']",
+        "value": null,
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.5"
+        ]
+      },
+      {
+        "id": "D7_privacy",
+        "status": "PASS",
+        "detail": "no identifier columns; patient and image ids hashed",
+        "value": null,
+        "nist": [
+          "MEASURE 2.10"
+        ]
+      },
+      {
+        "id": "D8_consent_licence",
+        "status": "PASS",
+        "detail": "CC BY-NC-ND 4.0; consent: collected by the dataset authors under their ethics approval; de-identified",
+        "value": null,
+        "nist": [
+          "GOVERN 1.1",
+          "MAP 4.1"
+        ]
+      }
+    ],
+    "summary": {
+      "PASS": 6,
+      "WARN": 2,
+      "FAIL": 0,
+      "verdict": "WARN"
+    }
+  },
+  "models": {
+    "dinov2_b_lora_meta_448": {
+      "name": "C1 DINOv2-B + LoRA",
+      "audit": {
+        "PASS": 9,
+        "WARN": 1,
+        "FAIL": 0,
+        "verdict": "WARN"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "PASS",
+        "T3_config_consistent": "PASS",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "PASS",
+        "T7_subgroups": "WARN",
+        "T8_weights_hash": "PASS",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [
+        "not computed here: needs per-image age and sex (run on the training machine)"
+      ],
+      "details": {
+        "T1_folds_complete": "folds [0, 1, 2, 3, 4]",
+        "T2_provenance": "machine, library and GPU recorded per fold",
+        "T3_config_consistent": "1 architecture configuration(s) across folds",
+        "T4_seed": "seeds [42]",
+        "T5_performance": "accuracy 0.727, macro AUC 0.885 [0.866, 0.902], OCA AUC 0.904",
+        "T6_calibration": "pooled ECE 0.017",
+        "T7_subgroups": "not computed here: needs per-image age and sex (run on the training machine)",
+        "T8_weights_hash": "5 weight hashes recorded",
+        "T9_predictions_hash": "out-of-fold predictions sha256 aeb401f65e4ca116...",
+        "T10_fold_stability": "fold macro-F1 SD 0.038"
+      },
+      "release": "APPROVED (PROVISIONAL: criteria not locked)",
+      "failed": [],
+      "criteria": {
+        "accuracy": {
+          "value": 0.7267,
+          "rule": {
+            "min": 0.72
+          },
+          "pass": true
+        },
+        "macro_auc": {
+          "value": 0.8855,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": true
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.9269,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.9039,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "ece": {
+          "value": 0.0172,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": true
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.0376,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    }
+  },
+  "monitoring": {
+    "clean": {
+      "runs": 20,
+      "trigger_rate": 0.0,
+      "false_triggers_before_onset": 0,
+      "median_delay_windows": null,
+      "alert_reasons": {
+        "drift": 1
+      }
+    },
+    "degraded-50%": {
+      "runs": 20,
+      "trigger_rate": 1.0,
+      "false_triggers_before_onset": 0,
+      "median_delay_windows": 2.0,
+      "alert_reasons": {
+        "accuracy": 178,
+        "drift": 376,
+        "sensitivity": 10
+      }
+    },
+    "degraded-100%": {
+      "runs": 20,
+      "trigger_rate": 1.0,
+      "false_triggers_before_onset": 0,
+      "median_delay_windows": 2.0,
+      "alert_reasons": {
+        "accuracy": 400,
+        "drift": 400,
+        "sensitivity": 115
+      }
+    },
+    "shift (OPMD/OCA only)": {
+      "runs": 20,
+      "trigger_rate": 1.0,
+      "false_triggers_before_onset": 0,
+      "median_delay_windows": 2.0,
+      "alert_reasons": {
+        "drift": 400
+      }
+    }
+  },
+  "lineage": {
+    "ledger_records": 8,
+    "verified": true,
+    "reason": "ok",
+    "trace_from_monitoring": [
+      "monitoring_report",
+      "runtime_anchor",
+      "release_record",
+      "model_card",
+      "dataset_card"
+    ],
+    "released_model": "C1 DINOv2-B + LoRA",
+    "receipts_link_release": true
+  },
+  "tamper": {
+    "edit dataset card": {
+      "trials": 100,
+      "detected": 100
+    },
+    "edit model metric": {
+      "trials": 100,
+      "detected": 100
+    },
+    "flip release decision": {
+      "trials": 100,
+      "detected": 100
+    },
+    "re-hash edited payload": {
+      "trials": 100,
+      "detected": 100
+    },
+    "corrupt signature": {
+      "trials": 100,
+      "detected": 100
+    },
+    "delete record": {
+      "trials": 100,
+      "detected": 100
+    },
+    "reorder records": {
+      "trials": 100,
+      "detected": 100
+    },
+    "replay record": {
+      "trials": 100,
+      "detected": 100
+    },
+    "dangling reference": {
+      "trials": 100,
+      "detected": 100
+    },
+    "truncate tail": {
+      "trials": 100,
+      "detected": 100
+    },
+    "forge with rogue key": {
+      "trials": 100,
+      "detected": 100
+    }
+  }
+}

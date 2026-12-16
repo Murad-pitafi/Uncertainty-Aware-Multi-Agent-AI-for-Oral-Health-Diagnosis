@@ -1,0 +1,363 @@
+{
+  "data_audit": {
+    "kind": "dataset_card",
+    "dataset": "Annotated oral cavity image dataset (Piyarathne et al., 2024)",
+    "policy_sha256": "96612fe51d58d5be1a146221cd78c0bced3803661111e304643c9de644ff4db0",
+    "n_images": 3000,
+    "n_patients": 714,
+    "class_counts": {
+      "Healthy": 729,
+      "Benign": 748,
+      "OPMD": 1394,
+      "OCA": 129
+    },
+    "split_table_sha256": "6fed777302662cdc907a955bd16875e4ca33c7c20e9fcdae13bb92954b0e45f2",
+    "checks": [
+      {
+        "id": "D1_provenance",
+        "status": "PASS",
+        "detail": "Annotated oral cavity image dataset (Piyarathne et al., 2024); Zenodo record 10664056; CC BY-NC-ND 4.0",
+        "value": null,
+        "nist": [
+          "GOVERN 1.1",
+          "MAP 4.1"
+        ]
+      },
+      {
+        "id": "D2_integrity",
+        "status": "PASS",
+        "detail": "3 files match recorded MD5",
+        "value": {
+          "Imagewise_Data.csv": true,
+          "Patientwise_Data.csv": true,
+          "Annotation.json": true
+        },
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.7"
+        ]
+      },
+      {
+        "id": "D3_patient_split",
+        "status": "PASS",
+        "detail": "714 patients, each in exactly one test fold",
+        "value": 0,
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.1"
+        ]
+      },
+      {
+        "id": "D4_unique_images",
+        "status": "PASS",
+        "detail": "3000 images, each predicted once",
+        "value": 0,
+        "nist": [
+          "MAP 2.3"
+        ]
+      },
+      {
+        "id": "D5_class_balance",
+        "status": "WARN",
+        "detail": "max fold deviation 0.096; rare classes (<5%): ['OCA']",
+        "value": {
+          "overall": {
+            "Healthy": 0.243,
+            "Benign": 0.2493,
+            "OPMD": 0.4647,
+            "OCA": 0.043
+          },
+          "max_fold_deviation": 0.09597101449275364
+        },
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.11"
+        ]
+      },
+      {
+        "id": "D6_leakage_inputs",
+        "status": "PASS",
+        "detail": "model inputs ['age', 'male', 'smoking', 'betel_quid', 'alcohol'] exclude ['Clinical Diagnosis', 'Lesion Annotation Count', 'Image Count', 'Category']",
+        "value": null,
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.5"
+        ]
+      },
+      {
+        "id": "D7_privacy",
+        "status": "PASS",
+        "detail": "no identifier columns; patient and image ids hashed",
+        "value": null,
+        "nist": [
+          "MEASURE 2.10"
+        ]
+      },
+      {
+        "id": "D8_consent_licence",
+        "status": "PASS",
+        "detail": "CC BY-NC-ND 4.0; consent: collected by the dataset authors under their ethics approval; de-identified",
+        "value": null,
+        "nist": [
+          "GOVERN 1.1",
+          "MAP 4.1"
+        ]
+      }
+    ],
+    "summary": {
+      "PASS": 7,
+      "WARN": 1,
+      "FAIL": 0,
+      "verdict": "WARN"
+    }
+  },
+  "models": {
+    "dinov2_b_full_meta_448": {
+      "name": "C6 DINOv2-B full FT",
+      "audit": {
+        "PASS": 10,
+        "WARN": 0,
+        "FAIL": 0,
+        "verdict": "PASS"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "PASS",
+        "T3_config_consistent": "PASS",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "PASS",
+        "T7_subgroups": "PASS",
+        "T8_weights_hash": "PASS",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [],
+      "details": {
+        "T1_folds_complete": "folds [0, 1, 2, 3, 4]",
+        "T2_provenance": "machine, library and GPU recorded per fold",
+        "T3_config_consistent": "1 architecture configuration(s) across folds",
+        "T4_seed": "seeds [42]",
+        "T5_performance": "accuracy 0.708, macro AUC 0.890 [0.874, 0.904], OCA AUC 0.952",
+        "T6_calibration": "pooled ECE 0.025",
+        "T7_subgroups": "accuracy by subgroup {'female': 0.685, 'male': 0.725, 'age<45': 0.763, 'age>=45': 0.673}; max gap 0.090",
+        "T8_weights_hash": "5 weight hashes recorded",
+        "T9_predictions_hash": "out-of-fold predictions sha256 5b03402ce11c428e...",
+        "T10_fold_stability": "fold macro-F1 SD 0.041"
+      },
+      "release": "REJECTED (PROVISIONAL: criteria not locked)",
+      "failed": [
+        "accuracy"
+      ],
+      "criteria": {
+        "accuracy": {
+          "value": 0.7083,
+          "rule": {
+            "min": 0.72
+          },
+          "pass": false
+        },
+        "macro_auc": {
+          "value": 0.89,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": true
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.9458,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.9519,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "ece": {
+          "value": 0.0247,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": true
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.041,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    },
+    "vit_b_full_meta_384": {
+      "name": "C7 ViT-B/16 full FT",
+      "audit": {
+        "PASS": 10,
+        "WARN": 0,
+        "FAIL": 0,
+        "verdict": "PASS"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "PASS",
+        "T3_config_consistent": "PASS",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "PASS",
+        "T7_subgroups": "PASS",
+        "T8_weights_hash": "PASS",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [],
+      "details": {
+        "T1_folds_complete": "folds [0, 1, 2, 3, 4]",
+        "T2_provenance": "machine, library and GPU recorded per fold",
+        "T3_config_consistent": "1 architecture configuration(s) across folds",
+        "T4_seed": "seeds [42]",
+        "T5_performance": "accuracy 0.707, macro AUC 0.884 [0.868, 0.897], OCA AUC 0.944",
+        "T6_calibration": "pooled ECE 0.017",
+        "T7_subgroups": "accuracy by subgroup {'female': 0.703, 'male': 0.709, 'age<45': 0.752, 'age>=45': 0.677}; max gap 0.075",
+        "T8_weights_hash": "5 weight hashes recorded",
+        "T9_predictions_hash": "out-of-fold predictions sha256 8a4b2061c25da2cc...",
+        "T10_fold_stability": "fold macro-F1 SD 0.046"
+      },
+      "release": "REJECTED (PROVISIONAL: criteria not locked)",
+      "failed": [
+        "accuracy"
+      ],
+      "criteria": {
+        "accuracy": {
+          "value": 0.7067,
+          "rule": {
+            "min": 0.72
+          },
+          "pass": false
+        },
+        "macro_auc": {
+          "value": 0.8838,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": true
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.9384,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.9436,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "ece": {
+          "value": 0.0172,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": true
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.0459,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    },
+    "vit_b_lora_meta_384": {
+      "name": "C5 ViT-B/16 + LoRA",
+      "audit": {
+        "PASS": 10,
+        "WARN": 0,
+        "FAIL": 0,
+        "verdict": "PASS"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "PASS",
+        "T3_config_consistent": "PASS",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "PASS",
+        "T7_subgroups": "PASS",
+        "T8_weights_hash": "PASS",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [],
+      "details": {
+        "T1_folds_complete": "folds [0, 1, 2, 3, 4]",
+        "T2_provenance": "machine, library and GPU recorded per fold",
+        "T3_config_consistent": "1 architecture configuration(s) across folds",
+        "T4_seed": "seeds [42]",
+        "T5_performance": "accuracy 0.708, macro AUC 0.878 [0.861, 0.893], OCA AUC 0.922",
+        "T6_calibration": "pooled ECE 0.022",
+        "T7_subgroups": "accuracy by subgroup {'female': 0.679, 'male': 0.729, 'age<45': 0.744, 'age>=45': 0.685}; max gap 0.065",
+        "T8_weights_hash": "5 weight hashes recorded",
+        "T9_predictions_hash": "out-of-fold predictions sha256 e699127382c466d3...",
+        "T10_fold_stability": "fold macro-F1 SD 0.039"
+      },
+      "release": "REJECTED (PROVISIONAL: criteria not locked)",
+      "failed": [
+        "accuracy"
+      ],
+      "criteria": {
+        "accuracy": {
+          "value": 0.7083,
+          "rule": {
+            "min": 0.72
+          },
+          "pass": false
+        },
+        "macro_auc": {
+          "value": 0.8785,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": true
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.9348,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.922,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "ece": {
+          "value": 0.022,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": true
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.0393,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    }
+  },
+  "released": null
+}

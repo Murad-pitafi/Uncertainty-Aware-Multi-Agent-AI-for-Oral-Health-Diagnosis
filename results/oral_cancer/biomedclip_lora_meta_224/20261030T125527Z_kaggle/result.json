@@ -1,0 +1,165 @@
+{
+  "agent": "oral_cancer",
+  "model": "biomedclip_lora_meta_224",
+  "eval_split": "test_fold1",
+  "timestamp_utc": "20261030T125527Z",
+  "metrics": {
+    "accuracy": 0.6417391304347826,
+    "precision": 0.6886245877242612,
+    "recall": 0.5718367825943933,
+    "f1": 0.6029053307453922,
+    "f1_weighted": 0.6357805883960195,
+    "auc": 0.8425709259512364,
+    "screen_sensitivity": 0.763265306122449,
+    "screen_specificity": 0.6909090909090909,
+    "ece_before": 0.027569563958955864,
+    "ece_after": 0.1030285720203234,
+    "temperature": 0.7192216515541077,
+    "n_images": 575.0,
+    "n_patients": 145.0
+  },
+  "machine": {
+    "host": "19d474ee4079",
+    "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.15",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6
+  },
+  "git_commit": null,
+  "code_sha256": "aa015db3ff430f9a6f0c3ec682b881fa010605b4f6afc5673a08e8e1ad22789a",
+  "args": {
+    "raw_dir": "data/oral_cancer_raw",
+    "cache_dir": "data/oral_cancer_cache",
+    "out_dir": "checkpoints/oral_cancer_cv/C3/fold1",
+    "image_col": null,
+    "patient_col": null,
+    "label_col": null,
+    "no_crop": false,
+    "cache_size": 512,
+    "test_frac": 0.15,
+    "val_frac": 0.15,
+    "seed": 42,
+    "cv_folds": 5,
+    "fold": 1,
+    "allow_image_split": false,
+    "num_workers": 2,
+    "meta": true,
+    "checkpoint": null,
+    "batch_size": 32,
+    "no_tta": false,
+    "gallery": 6
+  },
+  "extra": {
+    "per_class": {
+      "Healthy": {
+        "precision": 0.7213114754098361,
+        "recall": 0.717391304347826,
+        "f1-score": 0.7193460490463215,
+        "support": 184.0
+      },
+      "Benign": {
+        "precision": 0.6601941747572816,
+        "recall": 0.4657534246575342,
+        "f1-score": 0.5461847389558233,
+        "support": 146.0
+      },
+      "OPMD": {
+        "precision": 0.572992700729927,
+        "recall": 0.7405660377358491,
+        "f1-score": 0.6460905349794238,
+        "support": 212.0
+      },
+      "OCA": {
+        "precision": 0.8,
+        "recall": 0.36363636363636365,
+        "f1-score": 0.5,
+        "support": 33.0
+      }
+    },
+    "meta_cols": [
+      "age",
+      "male",
+      "smoking",
+      "betel_quid",
+      "alcohol"
+    ],
+    "backbone": "biomedclip",
+    "img_size": 224,
+    "confusion_matrix": [
+      [
+        132,
+        5,
+        47,
+        0
+      ],
+      [
+        23,
+        68,
+        53,
+        2
+      ],
+      [
+        28,
+        26,
+        157,
+        1
+      ],
+      [
+        0,
+        4,
+        17,
+        12
+      ]
+    ],
+    "classes": [
+      "Healthy",
+      "Benign",
+      "OPMD",
+      "OCA"
+    ],
+    "train_args": {
+      "raw_dir": "data/oral_cancer_raw",
+      "cache_dir": "data/oral_cancer_cache",
+      "out_dir": "checkpoints/oral_cancer_cv/C3/fold1",
+      "image_col": null,
+      "patient_col": null,
+      "label_col": null,
+      "no_crop": false,
+      "cache_size": 512,
+      "test_frac": 0.15,
+      "val_frac": 0.15,
+      "seed": 42,
+      "cv_folds": 5,
+      "fold": 1,
+      "allow_image_split": false,
+      "num_workers": 2,
+      "meta": true,
+      "img_size": 224,
+      "backbone": "biomedclip",
+      "adapter": "lora",
+      "lora_rank": 16,
+      "grad_ckpt": false,
+      "select": "acc",
+      "sampler_power": 0.25,
+      "epochs": 40,
+      "batch_size": 32,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.05,
+      "patience": 12,
+      "head_lr_mult": 5.0,
+      "ema": 0.998,
+      "mix_prob": 0.5,
+      "sampler": "sqrt",
+      "no_strong_aug": false,
+      "no_pretrained": false,
+      "resume": false,
+      "prepare_only": false
+    },
+    "weights_sha256": "e65618983b5d5d5bfbd40eee4bfb01d84d4e9f209306ec5ab1e7feebae24fecc"
+  },
+  "notes": "patient-level 5-fold CV, fold 1; macro averages"
+}

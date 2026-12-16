@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{C5 ViT-B/16 (supervised) + LoRA + risk factors (384 px): 5-fold patient-level cross-validation (test fold of each split)}
+\label{tab:oral_cancer_cv_vit_b_lora_meta_384_folds}
+\begin{tabular}{lccccccccc}
+\toprule
+Fold & n & Acc & Prec & Rec & Macro-F1 & AUC & Sens. & Spec. & ECE \\
+\midrule
+Fold 1 & 611 & 0.691 & 0.703 & 0.610 & 0.641 & 0.881 & 0.822 & 0.683 & 0.046 \\
+Fold 2 & 575 & 0.677 & 0.737 & 0.620 & 0.655 & 0.885 & 0.792 & 0.721 & 0.064 \\
+Fold 3 & 619 & 0.740 & 0.716 & 0.686 & 0.700 & 0.890 & 0.857 & 0.752 & 0.068 \\
+Fold 4 & 556 & 0.714 & 0.611 & 0.593 & 0.599 & 0.873 & 0.861 & 0.717 & 0.060 \\
+Fold 5 & 639 & 0.718 & 0.664 & 0.733 & 0.684 & 0.896 & 0.849 & 0.767 & 0.061 \\
+Mean $\pm$ SD &  & 0.708 $\pm$ 0.025 & 0.686 $\pm$ 0.050 & 0.648 $\pm$ 0.059 & 0.656 $\pm$ 0.039 & 0.885 $\pm$ 0.009 & 0.836 $\pm$ 0.029 & 0.728 $\pm$ 0.033 & 0.060 $\pm$ 0.008 \\
+95\% CI &  & [0.677, 0.739] & [0.624, 0.748] & [0.575, 0.721] & [0.607, 0.705] & [0.874, 0.896] & [0.800, 0.872] & [0.687, 0.769] & [0.049, 0.070] \\
+\bottomrule
+\end{tabular}
+\end{table}

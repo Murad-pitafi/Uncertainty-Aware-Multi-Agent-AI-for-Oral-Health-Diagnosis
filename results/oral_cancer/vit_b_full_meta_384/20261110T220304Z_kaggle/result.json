@@ -1,0 +1,167 @@
+{
+  "agent": "oral_cancer",
+  "model": "vit_b_full_meta_384",
+  "eval_split": "test_fold2",
+  "timestamp_utc": "20261110T220304Z",
+  "metrics": {
+    "accuracy": 0.7334410339256866,
+    "precision": 0.7168902207991245,
+    "recall": 0.6922219228557257,
+    "f1": 0.7034139230869217,
+    "f1_weighted": 0.7335137862727912,
+    "auc": 0.9051758313364384,
+    "screen_sensitivity": 0.8145896656534954,
+    "screen_specificity": 0.7896551724137931,
+    "ece_before": 0.04997971316916877,
+    "ece_after": 0.07372178471916521,
+    "temperature": 1.1820785999298096,
+    "n_images": 619.0,
+    "n_patients": 143.0
+  },
+  "machine": {
+    "host": "48c01dd09486",
+    "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6
+  },
+  "git_commit": null,
+  "code_sha256": "89e84621dbbe8bf2e05fe5864d65401d56d10626fd721eeb0ba513825db8e8ba",
+  "args": {
+    "raw_dir": "data/oral_cancer_raw",
+    "cache_dir": "data/oral_cancer_cache",
+    "out_dir": "checkpoints/oral_cancer_cv/C7/fold2",
+    "image_col": null,
+    "patient_col": null,
+    "label_col": null,
+    "no_crop": false,
+    "cache_size": 512,
+    "test_frac": 0.15,
+    "val_frac": 0.15,
+    "seed": 42,
+    "cv_folds": 5,
+    "fold": 2,
+    "allow_image_split": false,
+    "num_workers": 2,
+    "meta": true,
+    "checkpoint": null,
+    "batch_size": 32,
+    "no_tta": false,
+    "gallery": 6
+  },
+  "extra": {
+    "per_class": {
+      "Healthy": {
+        "precision": 0.7323943661971831,
+        "recall": 0.7027027027027027,
+        "f1-score": 0.7172413793103448,
+        "support": 148.0
+      },
+      "Benign": {
+        "precision": 0.6283783783783784,
+        "recall": 0.6549295774647887,
+        "f1-score": 0.6413793103448275,
+        "support": 142.0
+      },
+      "OPMD": {
+        "precision": 0.7845659163987139,
+        "recall": 0.7922077922077922,
+        "f1-score": 0.7883683360258481,
+        "support": 308.0
+      },
+      "OCA": {
+        "precision": 0.7222222222222222,
+        "recall": 0.6190476190476191,
+        "f1-score": 0.6666666666666666,
+        "support": 21.0
+      }
+    },
+    "meta_cols": [
+      "age",
+      "male",
+      "smoking",
+      "betel_quid",
+      "alcohol"
+    ],
+    "backbone": "vit_b",
+    "img_size": 384,
+    "confusion_matrix": [
+      [
+        104,
+        14,
+        30,
+        0
+      ],
+      [
+        18,
+        93,
+        30,
+        1
+      ],
+      [
+        20,
+        40,
+        244,
+        4
+      ],
+      [
+        0,
+        1,
+        7,
+        13
+      ]
+    ],
+    "classes": [
+      "Healthy",
+      "Benign",
+      "OPMD",
+      "OCA"
+    ],
+    "train_args": {
+      "raw_dir": "data/oral_cancer_raw",
+      "cache_dir": "data/oral_cancer_cache",
+      "out_dir": "checkpoints/oral_cancer_cv/C7/fold2",
+      "image_col": null,
+      "patient_col": null,
+      "label_col": null,
+      "no_crop": false,
+      "cache_size": 512,
+      "test_frac": 0.15,
+      "val_frac": 0.15,
+      "seed": 42,
+      "cv_folds": 5,
+      "fold": 2,
+      "allow_image_split": false,
+      "num_workers": 2,
+      "meta": true,
+      "img_size": 384,
+      "backbone": "vit_b",
+      "adapter": "full",
+      "lora_rank": 16,
+      "layer_decay": 0.75,
+      "drop_path": 0.1,
+      "grad_ckpt": true,
+      "select": "acc",
+      "sampler_power": 0.25,
+      "epochs": 30,
+      "batch_size": 16,
+      "lr": 4e-05,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.05,
+      "patience": 10,
+      "head_lr_mult": 5.0,
+      "ema": 0.998,
+      "mix_prob": 0.5,
+      "sampler": "sqrt",
+      "no_strong_aug": false,
+      "no_pretrained": false,
+      "resume": false,
+      "prepare_only": false
+    },
+    "weights_sha256": "f5b8cb9aa21a6af31eac9b2ece9d2b54b8442d4fe0fd5f2b2b8aeafba2d08616"
+  },
+  "notes": "patient-level 5-fold CV, fold 2; macro averages"
+}

@@ -1,0 +1,167 @@
+{
+  "agent": "oral_cancer",
+  "model": "dinov2_b_full_meta_448",
+  "eval_split": "test_fold4",
+  "timestamp_utc": "20261110T202722Z",
+  "metrics": {
+    "accuracy": 0.7198748043818466,
+    "precision": 0.6841025796232963,
+    "recall": 0.7070274860421694,
+    "f1": 0.694279704782167,
+    "f1_weighted": 0.7195314877192635,
+    "auc": 0.9077342648046063,
+    "screen_sensitivity": 0.7835051546391752,
+    "screen_specificity": 0.7902298850574713,
+    "ece_before": 0.07663908474881882,
+    "ece_after": 0.04390218359577079,
+    "temperature": 1.418812870979309,
+    "n_images": 639.0,
+    "n_patients": 142.0
+  },
+  "machine": {
+    "host": "48c01dd09486",
+    "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6
+  },
+  "git_commit": null,
+  "code_sha256": "89e84621dbbe8bf2e05fe5864d65401d56d10626fd721eeb0ba513825db8e8ba",
+  "args": {
+    "raw_dir": "data/oral_cancer_raw",
+    "cache_dir": "data/oral_cancer_cache",
+    "out_dir": "checkpoints/oral_cancer_cv/C6/fold4",
+    "image_col": null,
+    "patient_col": null,
+    "label_col": null,
+    "no_crop": false,
+    "cache_size": 512,
+    "test_frac": 0.15,
+    "val_frac": 0.15,
+    "seed": 42,
+    "cv_folds": 5,
+    "fold": 4,
+    "allow_image_split": false,
+    "num_workers": 2,
+    "meta": true,
+    "checkpoint": null,
+    "batch_size": 32,
+    "no_tta": false,
+    "gallery": 6
+  },
+  "extra": {
+    "per_class": {
+      "Healthy": {
+        "precision": 0.7162162162162162,
+        "recall": 0.7114093959731543,
+        "f1-score": 0.7138047138047138,
+        "support": 149.0
+      },
+      "Benign": {
+        "precision": 0.6894736842105263,
+        "recall": 0.6582914572864321,
+        "f1-score": 0.6735218508997429,
+        "support": 199.0
+      },
+      "OPMD": {
+        "precision": 0.75177304964539,
+        "recall": 0.7709090909090909,
+        "f1-score": 0.7612208258527827,
+        "support": 275.0
+      },
+      "OCA": {
+        "precision": 0.5789473684210527,
+        "recall": 0.6875,
+        "f1-score": 0.6285714285714286,
+        "support": 16.0
+      }
+    },
+    "meta_cols": [
+      "age",
+      "male",
+      "smoking",
+      "betel_quid",
+      "alcohol"
+    ],
+    "backbone": "dinov2_b",
+    "img_size": 448,
+    "confusion_matrix": [
+      [
+        106,
+        21,
+        22,
+        0
+      ],
+      [
+        17,
+        131,
+        48,
+        3
+      ],
+      [
+        25,
+        33,
+        212,
+        5
+      ],
+      [
+        0,
+        5,
+        0,
+        11
+      ]
+    ],
+    "classes": [
+      "Healthy",
+      "Benign",
+      "OPMD",
+      "OCA"
+    ],
+    "train_args": {
+      "raw_dir": "data/oral_cancer_raw",
+      "cache_dir": "data/oral_cancer_cache",
+      "out_dir": "checkpoints/oral_cancer_cv/C6/fold4",
+      "image_col": null,
+      "patient_col": null,
+      "label_col": null,
+      "no_crop": false,
+      "cache_size": 512,
+      "test_frac": 0.15,
+      "val_frac": 0.15,
+      "seed": 42,
+      "cv_folds": 5,
+      "fold": 4,
+      "allow_image_split": false,
+      "num_workers": 2,
+      "meta": true,
+      "img_size": 448,
+      "backbone": "dinov2_b",
+      "adapter": "full",
+      "lora_rank": 16,
+      "layer_decay": 0.75,
+      "drop_path": 0.1,
+      "grad_ckpt": true,
+      "select": "acc",
+      "sampler_power": 0.25,
+      "epochs": 30,
+      "batch_size": 16,
+      "lr": 4e-05,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.05,
+      "patience": 10,
+      "head_lr_mult": 5.0,
+      "ema": 0.998,
+      "mix_prob": 0.5,
+      "sampler": "sqrt",
+      "no_strong_aug": false,
+      "no_pretrained": false,
+      "resume": false,
+      "prepare_only": false
+    },
+    "weights_sha256": "4f0cbd571755c933968c5c64ec5977cfbf393683e5621af11222bdef9ef3ad65"
+  },
+  "notes": "patient-level 5-fold CV, fold 4; macro averages"
+}

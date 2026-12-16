@@ -1,0 +1,112 @@
+{
+  "model": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "dtype": "float16"
+  },
+  "conditions": {
+    "grounded": {
+      "n": 1000,
+      "patients": 519,
+      "valid_json": 1.0,
+      "text": {
+        "rouge1": 0.2363,
+        "rouge2": 0.194,
+        "rougeL": 0.2363,
+        "bleu_sent": 0.2207050273190262,
+        "exact": 0.194,
+        "contains": 0.194,
+        "bertscore_f1": 0.14939026534557343,
+        "bleu1_corpus": 0.18752391886720246,
+        "bleu2_corpus": 0.15017997110108897,
+        "bleu4_corpus": 0.015646148617164235,
+        "chrf": 0.3497841616903761
+      },
+      "text_ci": {
+        "rougeL": [
+          0.19911243756403052,
+          0.2741399887509727
+        ],
+        "bleu_sent": [
+          0.1848051749078621,
+          0.2570889083958497
+        ]
+      },
+      "category_accuracy": 0.717,
+      "category_accuracy_ci": [
+        0.6787130558160787,
+        0.7528992700045332
+      ],
+      "category_macro_f1": 0.6883926621360884,
+      "category_recall": {
+        "Healthy": 0.7239819004524887,
+        "Benign": 0.6079295154185022,
+        "OPMD": 0.851063829787234,
+        "OCA": 0.4573643410852713
+      },
+      "agreement_with_agent": 0.999,
+      "agent_accuracy_same_images": 0.717,
+      "governance": {
+        "PERMIT": 0.999,
+        "REVIEW": 0.0,
+        "DENY": 0.001
+      },
+      "runtime": {
+        "sec_per_image": 1.1419222440719605,
+        "tok_per_sec": 57.50734309721314,
+        "peak_mem_gb": 9.160859648
+      }
+    },
+    "zero_shot": {
+      "n": 1000,
+      "patients": 519,
+      "valid_json": 1.0,
+      "text": {
+        "rouge1": 0.19335238095238094,
+        "rouge2": 0.145,
+        "rougeL": 0.19335238095238094,
+        "bleu_sent": 0.17369011867061307,
+        "exact": 0.145,
+        "contains": 0.146,
+        "bertscore_f1": 0.10498431324958801,
+        "bleu1_corpus": 0.16228929831438654,
+        "bleu2_corpus": 0.12317513401642892,
+        "bleu4_corpus": 0.011483562380062958,
+        "chrf": 0.3103995976863337
+      },
+      "text_ci": {
+        "rougeL": [
+          0.16530349560688226,
+          0.2237419955437536
+        ],
+        "bleu_sent": [
+          0.14657451740671606,
+          0.20301133792306011
+        ]
+      },
+      "category_accuracy": 0.41,
+      "category_accuracy_ci": [
+        0.3715090059122783,
+        0.4520551400964848
+      ],
+      "category_macro_f1": 0.3024220854030762,
+      "category_recall": {
+        "Healthy": 0.751131221719457,
+        "Benign": 0.1894273127753304,
+        "OPMD": 0.475177304964539,
+        "OCA": 0.0
+      },
+      "agreement_with_agent": 0.471,
+      "agent_accuracy_same_images": 0.717,
+      "governance": {
+        "PERMIT": 0.471,
+        "REVIEW": 0.0,
+        "DENY": 0.529
+      },
+      "runtime": {
+        "sec_per_image": 1.1581996257305145,
+        "tok_per_sec": 66.60454657455723,
+        "peak_mem_gb": 9.160859648
+      }
+    }
+  }
+}

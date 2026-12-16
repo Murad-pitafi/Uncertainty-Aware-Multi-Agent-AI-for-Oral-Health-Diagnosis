@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{D2 D1 + noise-robust loss (GCE): 5-fold patient-level cross-validation (test fold of each split)}
+\label{tab:oral_cancer_cv_dinov2_b_lora_meta_448_cs_gce_folds}
+\begin{tabular}{lccccccccc}
+\toprule
+Fold & n & Acc & Prec & Rec & Macro-F1 & AUC & Sens. & Spec. & ECE \\
+\midrule
+Fold 1 & 611 & 0.696 & 0.710 & 0.615 & 0.640 & 0.883 & 0.791 & 0.760 & 0.063 \\
+Fold 2 & 575 & 0.696 & 0.747 & 0.666 & 0.694 & 0.887 & 0.784 & 0.752 & 0.081 \\
+Fold 3 & 619 & 0.725 & 0.751 & 0.703 & 0.723 & 0.902 & 0.815 & 0.755 & 0.051 \\
+Fold 4 & 556 & 0.728 & 0.626 & 0.642 & 0.630 & 0.869 & 0.848 & 0.753 & 0.070 \\
+Fold 5 & 639 & 0.728 & 0.704 & 0.712 & 0.704 & 0.908 & 0.838 & 0.761 & 0.052 \\
+Mean $\pm$ SD &  & 0.715 $\pm$ 0.017 & 0.708 $\pm$ 0.050 & 0.667 $\pm$ 0.041 & 0.678 $\pm$ 0.041 & 0.890 $\pm$ 0.015 & 0.815 $\pm$ 0.028 & 0.756 $\pm$ 0.004 & 0.063 $\pm$ 0.012 \\
+95\% CI &  & [0.693, 0.736] & [0.645, 0.770] & [0.617, 0.718] & [0.627, 0.729] & [0.871, 0.909] & [0.780, 0.850] & [0.751, 0.761] & [0.048, 0.079] \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,177 @@
+{
+  "agent": "oral_cancer",
+  "model": "dinov3_b_lora_meta_448",
+  "eval_split": "test_fold1",
+  "timestamp_utc": "20261117T102156Z",
+  "metrics": {
+    "accuracy": 0.7078260869565217,
+    "precision": 0.7579332298136646,
+    "recall": 0.6726342454345562,
+    "f1": 0.7033985724632178,
+    "f1_weighted": 0.7067579356824208,
+    "auc": 0.9002722010340999,
+    "screen_sensitivity": 0.7795918367346939,
+    "screen_specificity": 0.7575757575757576,
+    "ece_before": 0.05662869930267334,
+    "ece_after": 0.08560919341833695,
+    "temperature": 0.80743807554245,
+    "n_images": 575.0,
+    "n_patients": 145.0
+  },
+  "machine": {
+    "host": "ccb617e4ceff",
+    "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6
+  },
+  "git_commit": null,
+  "code_sha256": "032517df4e41016b180decd9e8323048056330914dfae985ab0c1ecde7edb52a",
+  "args": {
+    "raw_dir": "data/oral_cancer_raw",
+    "cache_dir": "data/oral_cancer_cache",
+    "out_dir": "checkpoints/oral_cancer_cv/C9/fold1",
+    "image_col": null,
+    "patient_col": null,
+    "label_col": null,
+    "no_crop": false,
+    "cache_size": 512,
+    "test_frac": 0.15,
+    "val_frac": 0.15,
+    "seed": 42,
+    "init_seed": null,
+    "cv_folds": 5,
+    "fold": 1,
+    "allow_image_split": false,
+    "num_workers": 2,
+    "meta": true,
+    "checkpoint": null,
+    "batch_size": 32,
+    "no_tta": false,
+    "gallery": 6
+  },
+  "extra": {
+    "per_class": {
+      "Healthy": {
+        "precision": 0.7663043478260869,
+        "recall": 0.7663043478260869,
+        "f1-score": 0.7663043478260869,
+        "support": 184.0
+      },
+      "Benign": {
+        "precision": 0.7166666666666667,
+        "recall": 0.589041095890411,
+        "f1-score": 0.6466165413533834,
+        "support": 146.0
+      },
+      "OPMD": {
+        "precision": 0.644,
+        "recall": 0.7594339622641509,
+        "f1-score": 0.696969696969697,
+        "support": 212.0
+      },
+      "OCA": {
+        "precision": 0.9047619047619048,
+        "recall": 0.5757575757575758,
+        "f1-score": 0.7037037037037037,
+        "support": 33.0
+      }
+    },
+    "meta_cols": [
+      "age",
+      "male",
+      "smoking",
+      "betel_quid",
+      "alcohol"
+    ],
+    "backbone": "dinov3_b",
+    "img_size": 448,
+    "confusion_matrix": [
+      [
+        141,
+        5,
+        38,
+        0
+      ],
+      [
+        18,
+        86,
+        41,
+        1
+      ],
+      [
+        25,
+        25,
+        161,
+        1
+      ],
+      [
+        0,
+        4,
+        10,
+        19
+      ]
+    ],
+    "classes": [
+      "Healthy",
+      "Benign",
+      "OPMD",
+      "OCA"
+    ],
+    "train_args": {
+      "raw_dir": "data/oral_cancer_raw",
+      "cache_dir": "data/oral_cancer_cache",
+      "out_dir": "checkpoints/oral_cancer_cv/C9/fold1",
+      "image_col": null,
+      "patient_col": null,
+      "label_col": null,
+      "no_crop": false,
+      "cache_size": 512,
+      "test_frac": 0.15,
+      "val_frac": 0.15,
+      "seed": 42,
+      "init_seed": null,
+      "cv_folds": 5,
+      "fold": 1,
+      "allow_image_split": false,
+      "num_workers": 2,
+      "meta": true,
+      "img_size": 448,
+      "backbone": "dinov3_b",
+      "adapter": "lora",
+      "lora_rank": 16,
+      "layer_decay": 0.75,
+      "drop_path": 0.1,
+      "grad_ckpt": false,
+      "select": "acc",
+      "sampler_power": 0.25,
+      "epochs": 40,
+      "batch_size": 16,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.05,
+      "patience": 12,
+      "head_lr_mult": 5.0,
+      "ema": 0.998,
+      "mix_prob": 0.5,
+      "sampler": "sqrt",
+      "no_strong_aug": false,
+      "aug": "standard",
+      "color_constancy": false,
+      "mix_mode": "both",
+      "loss": "ce",
+      "gce_q": 0.7,
+      "lesion_aux": 0.0,
+      "mask_dir": "data/lesion_masks",
+      "name_suffix": "",
+      "no_pretrained": false,
+      "resume": false,
+      "prepare_only": false
+    },
+    "weights_sha256": "246475fbea58020478eef1f6f1322e8b5bd1f230d05d26cde2d4135d1676d2b1"
+  },
+  "notes": "patient-level 5-fold CV, fold 1; macro averages"
+}

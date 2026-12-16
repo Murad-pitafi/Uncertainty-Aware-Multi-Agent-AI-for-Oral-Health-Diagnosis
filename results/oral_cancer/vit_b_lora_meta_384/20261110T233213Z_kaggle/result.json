@@ -1,0 +1,167 @@
+{
+  "agent": "oral_cancer",
+  "model": "vit_b_lora_meta_384",
+  "eval_split": "test_fold1",
+  "timestamp_utc": "20261110T233213Z",
+  "metrics": {
+    "accuracy": 0.6765217391304348,
+    "precision": 0.7368808457599946,
+    "recall": 0.6195936944824423,
+    "f1": 0.6545761994055775,
+    "f1_weighted": 0.6730727607512641,
+    "auc": 0.8849531870091233,
+    "screen_sensitivity": 0.7918367346938775,
+    "screen_specificity": 0.7212121212121212,
+    "ece_before": 0.054435255216515585,
+    "ece_after": 0.06378214234891144,
+    "temperature": 0.9576791524887085,
+    "n_images": 575.0,
+    "n_patients": 145.0
+  },
+  "machine": {
+    "host": "48c01dd09486",
+    "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6
+  },
+  "git_commit": null,
+  "code_sha256": "89e84621dbbe8bf2e05fe5864d65401d56d10626fd721eeb0ba513825db8e8ba",
+  "args": {
+    "raw_dir": "data/oral_cancer_raw",
+    "cache_dir": "data/oral_cancer_cache",
+    "out_dir": "checkpoints/oral_cancer_cv/C5/fold1",
+    "image_col": null,
+    "patient_col": null,
+    "label_col": null,
+    "no_crop": false,
+    "cache_size": 512,
+    "test_frac": 0.15,
+    "val_frac": 0.15,
+    "seed": 42,
+    "cv_folds": 5,
+    "fold": 1,
+    "allow_image_split": false,
+    "num_workers": 2,
+    "meta": true,
+    "checkpoint": null,
+    "batch_size": 32,
+    "no_tta": false,
+    "gallery": 6
+  },
+  "extra": {
+    "per_class": {
+      "Healthy": {
+        "precision": 0.7391304347826086,
+        "recall": 0.7391304347826086,
+        "f1-score": 0.7391304347826086,
+        "support": 184.0
+      },
+      "Benign": {
+        "precision": 0.7238095238095238,
+        "recall": 0.5205479452054794,
+        "f1-score": 0.6055776892430279,
+        "support": 146.0
+      },
+      "OPMD": {
+        "precision": 0.6022304832713755,
+        "recall": 0.7641509433962265,
+        "f1-score": 0.6735966735966736,
+        "support": 212.0
+      },
+      "OCA": {
+        "precision": 0.8823529411764706,
+        "recall": 0.45454545454545453,
+        "f1-score": 0.6,
+        "support": 33.0
+      }
+    },
+    "meta_cols": [
+      "age",
+      "male",
+      "smoking",
+      "betel_quid",
+      "alcohol"
+    ],
+    "backbone": "vit_b",
+    "img_size": 384,
+    "confusion_matrix": [
+      [
+        136,
+        6,
+        42,
+        0
+      ],
+      [
+        20,
+        76,
+        50,
+        0
+      ],
+      [
+        28,
+        20,
+        162,
+        2
+      ],
+      [
+        0,
+        3,
+        15,
+        15
+      ]
+    ],
+    "classes": [
+      "Healthy",
+      "Benign",
+      "OPMD",
+      "OCA"
+    ],
+    "train_args": {
+      "raw_dir": "data/oral_cancer_raw",
+      "cache_dir": "data/oral_cancer_cache",
+      "out_dir": "checkpoints/oral_cancer_cv/C5/fold1",
+      "image_col": null,
+      "patient_col": null,
+      "label_col": null,
+      "no_crop": false,
+      "cache_size": 512,
+      "test_frac": 0.15,
+      "val_frac": 0.15,
+      "seed": 42,
+      "cv_folds": 5,
+      "fold": 1,
+      "allow_image_split": false,
+      "num_workers": 2,
+      "meta": true,
+      "img_size": 384,
+      "backbone": "vit_b",
+      "adapter": "lora",
+      "lora_rank": 16,
+      "layer_decay": 0.75,
+      "drop_path": 0.1,
+      "grad_ckpt": false,
+      "select": "acc",
+      "sampler_power": 0.25,
+      "epochs": 40,
+      "batch_size": 16,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.05,
+      "patience": 12,
+      "head_lr_mult": 5.0,
+      "ema": 0.998,
+      "mix_prob": 0.5,
+      "sampler": "sqrt",
+      "no_strong_aug": false,
+      "no_pretrained": false,
+      "resume": false,
+      "prepare_only": false
+    },
+    "weights_sha256": "59dee5cfa9f9068142aefd57ed0321c0e98a00ffce2c027aaa45228a3d266aa0"
+  },
+  "notes": "patient-level 5-fold CV, fold 1; macro averages"
+}

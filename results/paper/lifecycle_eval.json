@@ -1,0 +1,670 @@
+{
+  "data_audit": {
+    "kind": "dataset_card",
+    "dataset": "Annotated oral cavity image dataset (Piyarathne et al., 2024)",
+    "policy_sha256": "a1f656aadc21f0e15dfb36b8b24a041ee7f0ed0c5ecf1431c376303961a22150",
+    "n_images": 3000,
+    "n_patients": 714,
+    "class_counts": {
+      "Healthy": 729,
+      "Benign": 748,
+      "OPMD": 1394,
+      "OCA": 129
+    },
+    "split_table_sha256": "6fed777302662cdc907a955bd16875e4ca33c7c20e9fcdae13bb92954b0e45f2",
+    "checks": [
+      {
+        "id": "D1_provenance",
+        "status": "PASS",
+        "detail": "Annotated oral cavity image dataset (Piyarathne et al., 2024); Zenodo record 10664056; CC BY-NC-ND 4.0",
+        "value": null,
+        "nist": [
+          "GOVERN 1.1",
+          "MAP 4.1"
+        ]
+      },
+      {
+        "id": "D2_integrity",
+        "status": "WARN",
+        "detail": "raw files not present here; MD5s recorded, verify on the training machine",
+        "value": null,
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.7"
+        ]
+      },
+      {
+        "id": "D3_patient_split",
+        "status": "PASS",
+        "detail": "714 patients, each in exactly one test fold",
+        "value": 0,
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.1"
+        ]
+      },
+      {
+        "id": "D4_unique_images",
+        "status": "PASS",
+        "detail": "3000 images, each predicted once",
+        "value": 0,
+        "nist": [
+          "MAP 2.3"
+        ]
+      },
+      {
+        "id": "D5_class_balance",
+        "status": "WARN",
+        "detail": "max fold deviation 0.096; rare classes (<5%): ['OCA']",
+        "value": {
+          "overall": {
+            "Healthy": 0.243,
+            "Benign": 0.2493,
+            "OPMD": 0.4647,
+            "OCA": 0.043
+          },
+          "max_fold_deviation": 0.09597101449275364
+        },
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.11"
+        ]
+      },
+      {
+        "id": "D6_leakage_inputs",
+        "status": "PASS",
+        "detail": "model inputs ['age', 'male', 'smoking', 'betel_quid', 'alcohol'] exclude ['Clinical Diagnosis', 'Lesion Annotation Count', 'Image Count', 'Category']",
+        "value": null,
+        "nist": [
+          "MAP 2.3",
+          "MEASURE 2.5"
+        ]
+      },
+      {
+        "id": "D7_privacy",
+        "status": "PASS",
+        "detail": "no identifier columns; patient and image ids hashed",
+        "value": null,
+        "nist": [
+          "MEASURE 2.10"
+        ]
+      },
+      {
+        "id": "D8_consent_licence",
+        "status": "PASS",
+        "detail": "CC BY-NC-ND 4.0; consent: collected by the dataset authors under their ethics approval; de-identified",
+        "value": null,
+        "nist": [
+          "GOVERN 1.1",
+          "MAP 4.1"
+        ]
+      }
+    ],
+    "summary": {
+      "PASS": 6,
+      "WARN": 2,
+      "FAIL": 0,
+      "verdict": "WARN"
+    }
+  },
+  "models": {
+    "efficientnet_b4_cbam_380": {
+      "name": "E0 EfficientNet-B4 + CBAM, image only",
+      "audit": {
+        "PASS": 6,
+        "WARN": 4,
+        "FAIL": 0,
+        "verdict": "WARN"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "WARN",
+        "T3_config_consistent": "WARN",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "PASS",
+        "T7_subgroups": "WARN",
+        "T8_weights_hash": "WARN",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [
+        "machine, library and GPU recorded per fold; neither git commit nor code hash recorded in 5/5 folds",
+        "1 architecture configuration(s) across folds; training hyper-parameters not recorded with the run: ['batch_size', 'lr', 'epochs', 'weight_decay', 'label_smoothing']",
+        "not computed here: needs per-image age and sex (run on the training machine)",
+        "weights hash not recorded with the run and weights not present here"
+      ],
+      "release": "REJECTED",
+      "failed": [
+        "macro_auc",
+        "oca_auc"
+      ],
+      "criteria": {
+        "macro_auc": {
+          "value": 0.8336,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": false
+        },
+        "accuracy": {
+          "value": 0.6547,
+          "rule": {
+            "min": 0.65
+          },
+          "pass": true
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.9203,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.8681,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": false
+        },
+        "ece": {
+          "value": 0.0311,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": true
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.0515,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    },
+    "efficientnet_b4_cbam_meta_380": {
+      "name": "E1 + risk factors",
+      "audit": {
+        "PASS": 6,
+        "WARN": 4,
+        "FAIL": 0,
+        "verdict": "WARN"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "WARN",
+        "T3_config_consistent": "WARN",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "PASS",
+        "T7_subgroups": "WARN",
+        "T8_weights_hash": "WARN",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [
+        "machine, library and GPU recorded per fold; neither git commit nor code hash recorded in 5/5 folds",
+        "1 architecture configuration(s) across folds; training hyper-parameters not recorded with the run: ['batch_size', 'lr', 'epochs', 'weight_decay', 'label_smoothing']",
+        "not computed here: needs per-image age and sex (run on the training machine)",
+        "weights hash not recorded with the run and weights not present here"
+      ],
+      "release": "REJECTED",
+      "failed": [
+        "macro_auc",
+        "any_lesion_sensitivity"
+      ],
+      "criteria": {
+        "macro_auc": {
+          "value": 0.8478,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": false
+        },
+        "accuracy": {
+          "value": 0.6583,
+          "rule": {
+            "min": 0.65
+          },
+          "pass": true
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.893,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": false
+        },
+        "oca_auc": {
+          "value": 0.9062,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "ece": {
+          "value": 0.0264,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": true
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.0376,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    },
+    "efficientnet_b4_cbam_meta_448": {
+      "name": "E2 E1 at 448 px",
+      "audit": {
+        "PASS": 6,
+        "WARN": 4,
+        "FAIL": 0,
+        "verdict": "WARN"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "WARN",
+        "T3_config_consistent": "WARN",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "PASS",
+        "T7_subgroups": "WARN",
+        "T8_weights_hash": "WARN",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [
+        "machine, library and GPU recorded per fold; neither git commit nor code hash recorded in 5/5 folds",
+        "1 architecture configuration(s) across folds; training hyper-parameters not recorded with the run: ['batch_size', 'lr', 'epochs', 'weight_decay', 'label_smoothing']",
+        "not computed here: needs per-image age and sex (run on the training machine)",
+        "weights hash not recorded with the run and weights not present here"
+      ],
+      "release": "APPROVED",
+      "failed": [],
+      "criteria": {
+        "macro_auc": {
+          "value": 0.8509,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": true
+        },
+        "accuracy": {
+          "value": 0.6753,
+          "rule": {
+            "min": 0.65
+          },
+          "pass": true
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.908,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.9024,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "ece": {
+          "value": 0.0251,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": true
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.0536,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    },
+    "convnext_tiny_cbam_meta_384": {
+      "name": "E3 ConvNeXt-T + CBAM + risk factors",
+      "audit": {
+        "PASS": 6,
+        "WARN": 4,
+        "FAIL": 0,
+        "verdict": "WARN"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "WARN",
+        "T3_config_consistent": "WARN",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "PASS",
+        "T7_subgroups": "WARN",
+        "T8_weights_hash": "WARN",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [
+        "machine, library and GPU recorded per fold; neither git commit nor code hash recorded in 5/5 folds",
+        "1 architecture configuration(s) across folds; training hyper-parameters not recorded with the run: ['batch_size', 'lr', 'epochs', 'weight_decay', 'label_smoothing']",
+        "not computed here: needs per-image age and sex (run on the training machine)",
+        "weights hash not recorded with the run and weights not present here"
+      ],
+      "release": "APPROVED",
+      "failed": [],
+      "criteria": {
+        "macro_auc": {
+          "value": 0.8681,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": true
+        },
+        "accuracy": {
+          "value": 0.689,
+          "rule": {
+            "min": 0.65
+          },
+          "pass": true
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.919,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.9083,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "ece": {
+          "value": 0.0215,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": true
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.0512,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    },
+    "metadata_logreg": {
+      "name": "Risk factors only (LR)",
+      "audit": {
+        "PASS": 5,
+        "WARN": 5,
+        "FAIL": 0,
+        "verdict": "WARN"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "WARN",
+        "T3_config_consistent": "WARN",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "WARN",
+        "T7_subgroups": "WARN",
+        "T8_weights_hash": "WARN",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [
+        "machine, library and GPU recorded per fold; neither git commit nor code hash recorded in 5/5 folds",
+        "1 architecture configuration(s) across folds; training hyper-parameters not recorded with the run: ['batch_size', 'lr', 'epochs', 'weight_decay', 'label_smoothing', 'img_size', 'backbone']",
+        "pooled ECE 0.062",
+        "not computed here: needs per-image age and sex (run on the training machine)",
+        "weights hash not recorded with the run and weights not present here"
+      ],
+      "release": "REJECTED",
+      "failed": [
+        "macro_auc",
+        "accuracy",
+        "oca_auc",
+        "ece"
+      ],
+      "criteria": {
+        "macro_auc": {
+          "value": 0.7015,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": false
+        },
+        "accuracy": {
+          "value": 0.4103,
+          "rule": {
+            "min": 0.65
+          },
+          "pass": false
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.9758,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.7755,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": false
+        },
+        "ece": {
+          "value": 0.0615,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": false
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.057,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    },
+    "metadata_gbm": {
+      "name": "Risk factors only (GBM)",
+      "audit": {
+        "PASS": 5,
+        "WARN": 5,
+        "FAIL": 0,
+        "verdict": "WARN"
+      },
+      "checks": {
+        "T1_folds_complete": "PASS",
+        "T2_provenance": "WARN",
+        "T3_config_consistent": "WARN",
+        "T4_seed": "PASS",
+        "T5_performance": "PASS",
+        "T6_calibration": "WARN",
+        "T7_subgroups": "WARN",
+        "T8_weights_hash": "WARN",
+        "T9_predictions_hash": "PASS",
+        "T10_fold_stability": "PASS"
+      },
+      "warnings": [
+        "machine, library and GPU recorded per fold; neither git commit nor code hash recorded in 5/5 folds",
+        "1 architecture configuration(s) across folds; training hyper-parameters not recorded with the run: ['batch_size', 'lr', 'epochs', 'weight_decay', 'label_smoothing', 'img_size', 'backbone']",
+        "pooled ECE 0.137",
+        "not computed here: needs per-image age and sex (run on the training machine)",
+        "weights hash not recorded with the run and weights not present here"
+      ],
+      "release": "REJECTED",
+      "failed": [
+        "macro_auc",
+        "accuracy",
+        "oca_auc",
+        "ece"
+      ],
+      "criteria": {
+        "macro_auc": {
+          "value": 0.6923,
+          "rule": {
+            "min": 0.85
+          },
+          "pass": false
+        },
+        "accuracy": {
+          "value": 0.425,
+          "rule": {
+            "min": 0.65
+          },
+          "pass": false
+        },
+        "any_lesion_sensitivity": {
+          "value": 0.9027,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": true
+        },
+        "oca_auc": {
+          "value": 0.6856,
+          "rule": {
+            "min": 0.9
+          },
+          "pass": false
+        },
+        "ece": {
+          "value": 0.1372,
+          "rule": {
+            "max": 0.05
+          },
+          "pass": false
+        },
+        "fold_sd_macro_f1": {
+          "value": 0.054,
+          "rule": {
+            "max": 0.07
+          },
+          "pass": true
+        }
+      }
+    }
+  },
+  "monitoring": {
+    "clean": {
+      "runs": 20,
+      "trigger_rate": 0.0,
+      "false_triggers_before_onset": 0,
+      "median_delay_windows": null,
+      "alert_reasons": {
+        "drift": 2
+      }
+    },
+    "degraded-50%": {
+      "runs": 20,
+      "trigger_rate": 1.0,
+      "false_triggers_before_onset": 0,
+      "median_delay_windows": 2.0,
+      "alert_reasons": {
+        "drift": 371,
+        "accuracy": 121,
+        "sensitivity": 10
+      }
+    },
+    "degraded-100%": {
+      "runs": 20,
+      "trigger_rate": 1.0,
+      "false_triggers_before_onset": 0,
+      "median_delay_windows": 2.0,
+      "alert_reasons": {
+        "accuracy": 398,
+        "drift": 400,
+        "sensitivity": 101
+      }
+    },
+    "shift (OPMD/OCA only)": {
+      "runs": 20,
+      "trigger_rate": 1.0,
+      "false_triggers_before_onset": 0,
+      "median_delay_windows": 2.0,
+      "alert_reasons": {
+        "drift": 398
+      }
+    }
+  },
+  "lineage": {
+    "ledger_records": 18,
+    "verified": true,
+    "reason": "ok",
+    "trace_from_monitoring": [
+      "monitoring_report",
+      "runtime_anchor",
+      "release_record",
+      "model_card",
+      "dataset_card"
+    ],
+    "released_model": "E3 ConvNeXt-T + CBAM + risk factors",
+    "receipts_link_release": true
+  },
+  "tamper": {
+    "edit dataset card": {
+      "trials": 100,
+      "detected": 100
+    },
+    "edit model metric": {
+      "trials": 100,
+      "detected": 100
+    },
+    "flip release decision": {
+      "trials": 100,
+      "detected": 100
+    },
+    "re-hash edited payload": {
+      "trials": 100,
+      "detected": 100
+    },
+    "corrupt signature": {
+      "trials": 100,
+      "detected": 100
+    },
+    "delete record": {
+      "trials": 100,
+      "detected": 100
+    },
+    "reorder records": {
+      "trials": 100,
+      "detected": 100
+    },
+    "replay record": {
+      "trials": 100,
+      "detected": 100
+    },
+    "dangling reference": {
+      "trials": 100,
+      "detected": 100
+    },
+    "truncate tail": {
+      "trials": 100,
+      "detected": 100
+    },
+    "forge with rogue key": {
+      "trials": 100,
+      "detected": 100
+    }
+  }
+}
