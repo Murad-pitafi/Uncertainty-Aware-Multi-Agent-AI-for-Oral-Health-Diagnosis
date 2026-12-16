@@ -66,7 +66,11 @@ def main():
         raise SystemExit(f"No images in {os.path.join(args.data, 'images', args.split)}")
 
     rows = []
-    for r in model.predict(imgs, imgsz=imgsz, conf=args.conf, stream=True, verbose=False):
+    def one_by_one():  # a list source is batched all at once by some ultralytics versions (GPU out of memory)
+        for path in imgs:
+            yield model.predict(path, imgsz=imgsz, conf=args.conf, verbose=False, batch=1)[0]
+
+    for r in one_by_one():
         h, w = r.orig_shape
         gt = read_labels(os.path.join(args.data, "labels", args.split,
                                       os.path.splitext(os.path.basename(r.path))[0] + ".txt"), w, h)

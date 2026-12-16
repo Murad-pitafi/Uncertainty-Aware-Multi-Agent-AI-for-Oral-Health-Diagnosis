@@ -106,6 +106,17 @@ def model_name(backbone="efficientnet_b4", n_meta=0, img_size=380):
 
 
 def build_from_checkpoint(ck, num_classes=4):
+    if ck.get("foundation"):
+        from oral_cancer_agent.foundation import FoundationNet
+        m = FoundationNet(ck["backbone"], num_classes=num_classes, img_size=ck.get("img_size", 448),
+                          n_meta=len(ck.get("meta_cols") or []), adapter=ck.get("adapter", "lora"),
+                          rank=ck.get("lora_rank", 16), alpha=2 * ck.get("lora_rank", 16), pretrained=True,
+                          lesion_aux=ck.get("lesion_aux", False))
+        missing, unexpected = m.load_state_dict(ck["model"], strict=False)
+        bad = [k for k in missing if k in m.trainable_state_dict()] + list(unexpected)
+        if bad:
+            raise RuntimeError(f"checkpoint does not match the model: {bad[:5]}")
+        return m
     m = OralCancerNet(num_classes=num_classes, pretrained=False, backbone=ck.get("backbone", "efficientnet_b4"),
                       n_meta=len(ck.get("meta_cols") or []))
     m.load_state_dict(ck["model"])

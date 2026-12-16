@@ -1,0 +1,16 @@
+# Dataset record for the data audit (stage 1). Facts about the dataset, not about any model.
+version: 1
+name: Annotated oral cavity image dataset (Piyarathne et al., 2024)
+source: Zenodo record 10664056
+licence: CC BY-NC-ND 4.0
+access: controlled (authors' access procedure); never re-published
+consent: collected by the dataset authors under their ethics approval; de-identified
+identifiers_in_outputs: hashed (patient_hash, image_hash); no file names, no images
+files_md5:
+  Imagewise_Data.csv: e846f36f4cb65b890a0fabfcef09f9d8
+  Patientwise_Data.csv: 659bdd55b9b823befdbeec3ddd750e32
+  Annotation.json: b42197d2fb8b5b0ac25ede217cc4e47e
+  Images.zip: 7368370e5e49d298c1c3dba565d9fdb4
+forbidden_inputs: [Clinical Diagnosis, Lesion Annotation Count, Image Count, Category]
+pii_column_patterns: [name, patient name, phone, mobile, address, cnic, email, dob, birth, date of birth]
+intended_use: screening support for oral lesions in low-resource clinics; not a diagnostic device

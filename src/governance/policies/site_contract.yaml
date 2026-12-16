@@ -1,0 +1,20 @@
+# Site action contract: what the target system (the local clinic register) accepts.
+version: 1
+system: local clinic register (SQLite)
+operations:
+  screen.assess: {reversible: true}
+  case.refer:    {reversible: true, requires: [visit_exists]}
+  case.close:    {reversible: true, requires: [visit_exists]}
+  record.write:
+    reversible: true
+    requires: [visit_exists]
+    fields: [site, size_mm, duration, complaint, notes, clinician_dx, biopsy_done, biopsy_date,
+             histo_text, histo_class, dysplasia, outcome]
+  record.export: {reversible: true, formats: [csv]}
+  record.delete: {reversible: false}
+  biopsy.record:
+    reversible: true
+    requires: [visit_exists]
+    fields: [biopsy_done, biopsy_date, histo_text, histo_class, dysplasia]
+  llm.explain:   {reversible: true}
+  inbox.upload:  {reversible: true, requires: [pin_ok]}

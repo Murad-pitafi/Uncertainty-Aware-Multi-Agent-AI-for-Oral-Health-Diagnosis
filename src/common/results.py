@@ -52,6 +52,21 @@ def _git_commit():
         return None
 
 
+def _code_hash():
+    """sha256 over every .py file under src/ and tools/, in path order."""
+    import hashlib
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    h = hashlib.sha256()
+    for sub in ("src", "tools"):
+        for dirpath, _, files in sorted(os.walk(os.path.join(root, sub))):
+            for fn in sorted(files):
+                if fn.endswith(".py"):
+                    p = os.path.join(dirpath, fn)
+                    h.update(os.path.relpath(p, root).encode())
+                    h.update(open(p, "rb").read())
+    return h.hexdigest()
+
+
 def save_result(agent, model, metrics, args=None, extra=None, files=(), eval_split="test", notes=""):
     """
     agent:   "caries" | "oral_cancer" | "gingivitis" | "llm" | "vlm" | "self_awareness"
@@ -77,6 +92,7 @@ def save_result(agent, model, metrics, args=None, extra=None, files=(), eval_spl
         "metrics": {k: (None if v is None else float(v)) for k, v in metrics.items()},
         "machine": machine,
         "git_commit": _git_commit(),
+        "code_sha256": _code_hash(),  # stands in for the commit where there is no git checkout (Kaggle)
         "args": {k: v for k, v in (vars(args).items() if args is not None else {}) if "token" not in k.lower()},
         "extra": extra or {},
         "notes": notes,

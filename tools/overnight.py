@@ -252,7 +252,56 @@ EXPERIMENTS = {
     "E1": ("+ patient metadata, 380 px", "--img-size 380 --meta"),
     "E2": ("+ patient metadata, 448 px", "--img-size 448 --meta"),
     "E3": ("ConvNeXt-T + metadata, 384 px", "--img-size 384 --meta --backbone convnext_tiny"),
+    # ---- new experiments: pretrained foundation backbones + LoRA, single models, picked by validation accuracy
+    "C1": ("DINOv2-B + LoRA + metadata, 448 px",
+           "--meta --backbone dinov2_b --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 16"),
+    "C2": ("DINOv2-L + LoRA + metadata, 448 px",
+           "--meta --backbone dinov2_l --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 8 --grad-ckpt"),
+    "C3": ("BiomedCLIP ViT-B/16 + LoRA + metadata, 224 px",
+           "--meta --backbone biomedclip --img-size 224 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 32"),
+    "C4": ("MedSigLIP-448 + LoRA + metadata, 448 px",
+           "--meta --backbone medsiglip --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 8 --grad-ckpt"),
+    "C5": ("Supervised ViT-B/16 (IN-21k) + LoRA + metadata, 384 px",
+           "--meta --backbone vit_b --img-size 384 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 16"),
+    # ---- full fine-tuning: every backbone weight trains, layer-wise LR decay 0.75, stochastic depth 0.1
+    "C6": ("DINOv2-B full fine-tune + metadata, 448 px",
+           "--meta --backbone dinov2_b --img-size 448 --adapter full --layer-decay 0.75 --drop-path 0.1 "
+           "--select acc --sampler-power 0.25 --epochs 30 --patience 10 --lr 4e-5 --batch-size 16 --grad-ckpt"),
+    "C7": ("Supervised ViT-B/16 full fine-tune + metadata, 384 px",
+           "--meta --backbone vit_b --img-size 384 --adapter full --layer-decay 0.75 --drop-path 0.1 "
+           "--select acc --sampler-power 0.25 --epochs 30 --patience 10 --lr 4e-5 --batch-size 16 --grad-ckpt"),
+    # ---- data-side experiments on the C1 recipe (DINOv2-B + LoRA, 448 px); flip TTA at test as before
+    "D1": ("C1 + colour-safe augmentation + colour constancy",
+           "--meta --backbone dinov2_b --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 16 "
+           "--aug colorsafe --color-constancy --mix-mode mixup --name-suffix _cs"),
+    "D2": ("D1 + noise-robust loss (generalized cross-entropy)",
+           "--meta --backbone dinov2_b --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 16 "
+           "--aug colorsafe --color-constancy --mix-mode mixup --loss gce --name-suffix _cs_gce"),
+    "D3": ("D1 + lesion-mask auxiliary loss (training only)",
+           "--meta --backbone dinov2_b --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 16 "
+           "--aug colorsafe --color-constancy --mix-mode mixup --lesion-aux 0.5 --name-suffix _cs_lesion"),
+    # ---- C1 repeated with other initialisation seeds; patient folds unchanged, so results pair with C1
+    "C1s7": ("C1, init seed 7", "--meta --backbone dinov2_b --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 16 ""--init-seed 7 --name-suffix _s7"),
+    # ---- session 6: the modern CNN reference and the successor of DINOv2
+    "C8": ("ConvNeXt-V2-B full fine-tune + metadata, 384 px",
+           "--meta --backbone convnextv2_b --img-size 384 --adapter full --layer-decay 0.75 --drop-path 0.2 "
+           "--select acc --sampler-power 0.25 --epochs 30 --patience 10 --lr 6e-5 --batch-size 16 --grad-ckpt"),
+    "C9": ("DINOv3-B + LoRA + metadata, 448 px",
+           "--meta --backbone dinov3_b --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 16"),
+    "C1s123": ("C1, init seed 123", "--meta --backbone dinov2_b --img-size 448 --adapter lora --lora-rank 16 --select acc "
+           "--sampler-power 0.25 --epochs 40 --patience 12 --lr 2e-4 --batch-size 16 ""--init-seed 123 --name-suffix _s123"),
 }
+# the winner of C1-C7 is re-run as W-DORA / W-ADALORA / W-SEED7 / W-SEED123 by tools/new_experiments.py
 
 
 def metadata_baseline(args):
@@ -278,14 +327,16 @@ def run_fold(args, exp, flags, k, gpu, fold_h):
     common = (f"--cv-folds {args.folds} --fold {k} --out-dir {out} --num-workers {args.workers} "
               f"--cache-size {args.cache_size}" + (" --meta" if "--meta" in flags else ""))
     train_flags = flags.replace("--meta", "").strip()
-    train = (f"{pin}python src/oral_cancer_agent/train.py {common} {train_flags} --epochs 40 --batch-size 16 "
+    # defaults first, the experiment's own flags after them (argparse keeps the last value)
+    train = (f"{pin}python src/oral_cancer_agent/train.py {common} --epochs 40 --batch-size 16 {train_flags} "
              f"{args.train_extra}").strip()
     logname = f"{exp}_fold{k}_train.log"
     rc = run(train, logname, timeout_h=fold_h, dry=args.dry_run)
     if rc != 0 and oom_in(logname):
-        log(f"{exp} fold {k + 1}: out of GPU memory -> fresh start at batch 8")
+        log(f"{exp} fold {k + 1}: out of GPU memory -> fresh start at half the batch size")
         shutil.rmtree(out, ignore_errors=True)
-        rc = run(train.replace("--batch-size 16", "--batch-size 8"), logname, timeout_h=fold_h, dry=args.dry_run)
+        bs = int(train.rsplit("--batch-size", 1)[1].split()[0])
+        rc = run(f"{train} --batch-size {max(2, bs // 2)}", logname, timeout_h=fold_h, dry=args.dry_run)
     elif rc != 0:
         log(f"{exp} fold {k + 1}: retrying once with --resume")
         rc = run(train + " --resume", logname, timeout_h=fold_h, dry=args.dry_run)
@@ -296,6 +347,16 @@ def run_fold(args, exp, flags, k, gpu, fold_h):
     if ev == 0 and os.path.exists(f"{out}/last.pt"):
         os.remove(f"{out}/last.pt")  # optimizer state, ~250 MB a fold; best.pt is all that's needed now
     return "ok" if ev == 0 else f"trained but evaluation failed ({ev})"
+
+
+def lesion_masks_ready(args):
+    """Masks for --lesion-aux runs, built once from Annotation.json (no raw photos needed)."""
+    out = "data/lesion_masks"
+    if os.path.isdir(out) and len(os.listdir(out)) >= args.min_images:
+        return True
+    rc = run(f"PYTHONPATH=src python -m oral_cancer_agent.lesion_masks --raw-dir {RAW} --cache-dir {CACHE} "
+             f"--out {out} --size {args.cache_size}", "lesion_masks.log", timeout_h=0.5, dry=args.dry_run)
+    return rc == 0
 
 
 def oral_cancer_cv(args):
@@ -318,7 +379,12 @@ def oral_cancer_cv(args):
             log(f"Unknown experiment {exp}; skipped")
             continue
         desc, flags = EXPERIMENTS[exp]
-        fold_h = args.fold_hours * (1.5 if "448" in flags or "convnext" in flags else 1.0)
+        if "--lesion-aux" in flags and not lesion_masks_ready(args):
+            log(f"{exp}: no lesion masks (see logs/lesion_masks.log); skipped")
+            STATUS[exp] = "skipped (no lesion masks)"
+            continue
+        fold_h = args.fold_hours * (2.0 if ("dinov2_l" in flags or "medsiglip" in flags) else
+                                    1.5 if "448" in flags or "convnext" in flags else 1.0)
         if hours_used() > args.budget_hours - fold_h:
             log(f"Budget: {exp} not started ({hours_used():.1f} h used)")
             STATUS[exp] = "skipped (budget)"
@@ -441,6 +507,7 @@ def main():
     ap.add_argument("--input-root", default="/kaggle/input")
     ap.add_argument("--skip-oral-cancer", action="store_true")
     ap.add_argument("--skip-caries", action="store_true")
+    ap.add_argument("--skip-metadata-baseline", action="store_true", help="already in results/ from earlier runs")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--cache-size", type=int, default=512)
     ap.add_argument("--train-extra", default="", help="Extra args for oral cancer train only (testing)")
@@ -462,7 +529,8 @@ def main():
         try:
             if prepare_oral_cancer_data(args) and (args.dry_run or patient_ids_ok(args)):
                 STATUS["oral_cancer_data"] = "ok"
-                metadata_baseline(args)
+                if not args.skip_metadata_baseline:
+                    metadata_baseline(args)
                 oral_cancer_cv(args)
             else:
                 STATUS["oral_cancer_data"] = "unavailable"

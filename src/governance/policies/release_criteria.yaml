@@ -1,0 +1,16 @@
+# Release gate (stage 3): a model is released only if every criterion holds on its pooled
+# out-of-fold predictions and neither the data nor the training audit has a FAIL.
+# LOCK BEFORE TRAINING: set the numbers with the PI, then locked: true, locked_by, locked_on.
+# A release decided under unlocked criteria is recorded as PROVISIONAL.
+version: 2
+locked: false
+locked_by: ""
+locked_on: ""
+criteria:
+  accuracy:               {min: 0.72, why: four-class accuracy (PI priority)}
+  macro_auc:              {min: 0.85, why: four-class ranking quality}
+  any_lesion_sensitivity: {min: 0.90, why: screening must find lesions}
+  oca_auc:                {min: 0.90, why: cancer must rank above other classes}
+  ece:                    {max: 0.05, why: confidence gate needs calibrated probabilities}
+  fold_sd_macro_f1:       {max: 0.07, why: stable across patient folds}
+sign_off_role: clinical_lead

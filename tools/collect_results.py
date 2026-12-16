@@ -46,7 +46,21 @@ class _Names(dict):
         return default
 
 
-MODEL_NAMES = _Names({"unet": "U-Net", "yolov8s": "YOLOv8s", "efficientnet_b4_cbam": "EfficientNet-B4 + CBAM",
+MODEL_NAMES = _Names({"dinov2_b_lora_meta_448": "C1 DINOv2-B + LoRA + risk factors (448 px)",
+                      "dinov2_l_lora_meta_448": "C2 DINOv2-L + LoRA + risk factors (448 px)",
+                      "biomedclip_lora_meta_224": "C3 BiomedCLIP + LoRA + risk factors (224 px)",
+                      "medsiglip_lora_meta_448": "C4 MedSigLIP + LoRA + risk factors (448 px)",
+                      "vit_b_lora_meta_384": "C5 ViT-B/16 (supervised) + LoRA + risk factors (384 px)",
+                      "dinov2_b_full_meta_448": "C6 DINOv2-B full fine-tune + risk factors (448 px)",
+                      "vit_b_full_meta_384": "C7 ViT-B/16 (supervised) full fine-tune + risk factors (384 px)",
+                      "dinov2_b_lora_meta_448_cs": "D1 C1 + colour-safe aug + colour constancy",
+                      "dinov2_b_lora_meta_448_cs_gce": "D2 D1 + noise-robust loss (GCE)",
+                      "dinov2_b_lora_meta_448_cs_lesion": "D3 D1 + lesion-mask auxiliary loss",
+                      "dinov2_b_lora_meta_448_s7": "C1 (init seed 7)",
+                      "convnextv2_b_full_meta_384": "C8 ConvNeXt-V2-B full fine-tune + risk factors (384 px)",
+                      "dinov3_b_lora_meta_448": "C9 DINOv3-B + LoRA + risk factors (448 px)",
+                      "dinov2_b_lora_meta_448_s123": "C1 (init seed 123)",
+                      "unet": "U-Net", "yolov8s": "YOLOv8s", "efficientnet_b4_cbam": "EfficientNet-B4 + CBAM",
                       "metadata_logreg": "Metadata only (logistic regression)",
                       "metadata_gbm": "Metadata only (gradient boosting)",
                       "ensemble_meta": "Ensemble (image + metadata models)"})

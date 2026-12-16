@@ -1,0 +1,18 @@
+# Behavioral constitution: the clinic's own rules for whether an action SHOULD be taken now.
+# Versioned; the engine records its SHA-256 in every receipt.
+version: 3
+owner: pilot clinic (example site)
+parameters:
+  gamma: 0.7              # confidence threshold fixed in the study protocol
+  suspicious_review: 0.5  # p_OPMD + p_OCA at or above this blocks automatic closure
+  drift_alpha: 0.05       # MMD permutation p-value below this = input drift
+  prob_tolerance: 1.0e-6  # an explanation may not alter the probabilities it explains
+forbidden_inputs: [clinical_diagnosis, lesion_annotation_count, image_count, category]
+rules:
+  C1: Never close an OPMD or OCA finding without a specialist; a specialist must record a clinical diagnosis.
+  C2: Do not close a finding automatically when calibrated confidence is below gamma.
+  C3: Do not close a finding automatically when the suspicious score is at or above suspicious_review.
+  C4: Under input drift, closures and assessments go to human review.
+  C5: An explanation must state the decided class and unchanged probabilities.
+  C6: No image or identifiable record leaves the site; exports never contain images.
+  C7: The model may not be given inputs that encode the label.

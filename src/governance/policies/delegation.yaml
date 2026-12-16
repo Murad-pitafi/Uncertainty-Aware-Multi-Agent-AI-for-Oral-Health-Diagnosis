@@ -1,0 +1,15 @@
+# Delegated authorization: what each role may do at all (scope), independent of the case.
+# Adapted from the delegated-authorization authority of AgentBound (Kaul et al., arXiv:2606.30970).
+version: 1
+roles:
+  chw:            # community health worker / screener
+    scope: [screen.assess, case.refer, record.write, llm.explain, inbox.upload]
+  dentist:
+    scope: [screen.assess, case.refer, case.close, record.write, record.export, llm.explain, inbox.upload]
+    close_classes: [Healthy, Benign]
+  specialist:     # oral & maxillofacial surgeon
+    scope: [screen.assess, case.refer, case.close, record.write, record.export, biopsy.record,
+            record.delete, llm.explain, inbox.upload]
+    close_classes: [Healthy, Benign, OPMD, OCA]
+  explainer:      # the offline language / vision-language agent
+    scope: [llm.explain]

@@ -31,6 +31,17 @@ SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, SRC)
 from common.calibration import expected_calibration_error, fit_temperature, reliability_plot  # noqa: E402
 from common.results import save_result  # noqa: E402
+
+
+def _sha256(path):
+    import hashlib
+    if not path or not os.path.exists(path):
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
 from oral_cancer_agent.data import CLASSES, attach_metadata  # noqa: E402
 from oral_cancer_agent.model import build_from_checkpoint, model_name  # noqa: E402
 from oral_cancer_agent.train import OralImages, add_data_args, make_transforms, predict, prepare_data  # noqa: E402
@@ -104,7 +115,8 @@ def main():
         table = attach_metadata(table, args.raw_dir)
     model_tag = ck.get("model_name") or model_name(ck.get("backbone", "efficientnet_b4"), len(meta_cols or []),
                                               ck.get("img_size", 380))
-    _, tf = make_transforms(ck.get("img_size", 380))
+    _, tf = make_transforms(ck.get("img_size", 380), norm=ck.get("norm"),
+                            color_constancy=bool(ck.get("color_constancy")))
 
     kw = dict(device=device, amp=amp, batch_size=args.batch_size, workers=args.num_workers, tta=not args.no_tta,
               meta_cols=meta_cols)
@@ -204,7 +216,9 @@ def main():
         args=args,
         extra={"per_class": {c: metrics["per_class"][c] for c in CLASSES}, "meta_cols": meta_cols,
                "backbone": ck.get("backbone", "efficientnet_b4"), "img_size": ck.get("img_size", 380),
-               "confusion_matrix": metrics["confusion_matrix"], "classes": CLASSES},
+               "confusion_matrix": metrics["confusion_matrix"], "classes": CLASSES,
+               # lifecycle audit (stage 2): the training recipe and the exact weights behind this result
+               "train_args": ck.get("train_args"), "weights_sha256": _sha256(args.checkpoint or os.path.join(args.out_dir, "best.pt"))},
         files=[os.path.join(out, f) for f in ("confusion_matrix.png", "roc_curves.png", "reliability.png",
                                               "oof_predictions.csv")],
         eval_split=f"test_fold{args.fold}" if args.cv_folds else "test",
