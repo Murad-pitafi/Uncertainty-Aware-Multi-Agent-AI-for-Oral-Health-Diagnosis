@@ -14,12 +14,15 @@ authors:
   - family-names: Shahid
     given-names: Muhammad Farrukh
     affiliation: "Department of Artificial Intelligence and Data Science, FAST-NUCES, Karachi, Pakistan"
+    orcid: "https://orcid.org/0009-0004-8787-1868"
   - family-names: Murad
     given-names: Muhammad
     affiliation: "Department of Artificial Intelligence and Data Science, FAST-NUCES, Karachi, Pakistan"
+    orcid: "https://orcid.org/0009-0000-1414-9875"
   - family-names: Ahmed
     given-names: Muhammad
     affiliation: "Department of Artificial Intelligence and Data Science, FAST-NUCES, Karachi, Pakistan"
+    orcid: "https://orcid.org/0009-0009-4612-626X"
 keywords:
   - oral cancer
   - oral potentially malignant disorders

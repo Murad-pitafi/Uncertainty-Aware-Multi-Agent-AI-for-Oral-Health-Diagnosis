@@ -11,15 +11,18 @@
     },
     {
       "name": "Shahid, Muhammad Farrukh",
-      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES"
+      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES",
+      "orcid": "0009-0004-8787-1868"
     },
     {
       "name": "Murad, Muhammad",
-      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES"
+      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES",
+      "orcid": "0009-0000-1414-9875"
     },
     {
       "name": "Ahmed, Muhammad",
-      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES"
+      "affiliation": "Department of Artificial Intelligence and Data Science, FAST-NUCES",
+      "orcid": "0009-0009-4612-626X"
     }
   ],
   "license": "MIT",
