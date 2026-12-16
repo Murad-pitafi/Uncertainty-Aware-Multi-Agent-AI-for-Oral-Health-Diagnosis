@@ -9,6 +9,7 @@ Tariq Jamil Saifullah Khanzada<sup>1</sup> · Muhammad Farrukh Shahid<sup>2</sup
 <sup>1</sup> Faculty of Computing and Information Technology, King Abdulaziz University, Jeddah, Saudi Arabia<br>
 <sup>2</sup> Department of Artificial Intelligence and Data Science, FAST-NUCES, Karachi, Pakistan
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25293696.svg)](https://doi.org/10.5281/zenodo.25293696)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2a6fb0.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-2f8f5b.svg)](requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-c27c0e.svg)](https://pytorch.org)
@@ -252,6 +253,7 @@ session on Kaggle. A five-fold run of C1 takes about 2.4 hours on two T4 GPUs.
   author  = {Khanzada, Tariq Jamil Saifullah and Shahid, Muhammad Farrukh and
              Murad, Muhammad and Ahmed, Muhammad},
   year    = {2026},
+  doi     = {10.5281/zenodo.25293696},
   url     = {https://github.com/Murad-pitafi/Uncertainty-Aware-Multi-Agent-AI-for-Oral-Health-Diagnosis},
   license = {MIT}
 }

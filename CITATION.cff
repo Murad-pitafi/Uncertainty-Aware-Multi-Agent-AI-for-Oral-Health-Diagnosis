@@ -3,6 +3,8 @@ message: "If you use this code, please cite the article."
 title: "An agentic multi-agent AI framework with uncertainty awareness for oral health diagnostics in low-resource healthcare settings"
 type: software
 version: 1.0.0
+doi: "10.5281/zenodo.25293696"
+repository-code: "https://github.com/Murad-pitafi/Uncertainty-Aware-Multi-Agent-AI-for-Oral-Health-Diagnosis"
 license: MIT
 authors:
   - family-names: Khanzada
